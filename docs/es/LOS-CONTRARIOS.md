@@ -18,7 +18,7 @@ Recién salidos parpadean en rojo 128 cuadros, sin moverse ni disparar.
 
 ### Cómo piensan
 
-Cada 16 cuadros miran a qué distancia estás, quién tiene más vida, más combustible y más experiencia, y si alguien está en el aire. Con eso leen dos tablas, una común y otra para cada tipo de piernas, y deciden qué pulsar. **Si hay un premio en pantalla se olvidan de ti y van a por él.**
+Cada 16 cuadros miran a qué distancia estás, quién tiene más vida, más combustible y más experiencia, y si alguien está en el aire. Con eso leen dos tablas, una común y otra para cada tipo de piernas, y deciden qué pulsar. **Si hay un premio en pantalla se olvidan de ti y van a por él.** *Esto está leído en el listado, no medido en partidas.*
 
 ![un robot cae](../imagenes/robot_cae.gif)
 

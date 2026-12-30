@@ -18,7 +18,7 @@ Just out, they flash red for 128 frames without moving or shooting.
 
 ### How they think
 
-Every 16 frames they look at how far you are, who has more life, more fuel and more experience, and whether anyone is in the air. With that they read two tables, a common one and another for each kind of legs, and decide what to press. **If there is a prize on screen, they forget about you and go for it.**
+Every 16 frames they look at how far you are, who has more life, more fuel and more experience, and whether anyone is in the air. With that they read two tables, a common one and another for each kind of legs, and decide what to press. **If there is a prize on screen, they forget about you and go for it.** *This is read from the listing, not measured in play.*
 
 ![a robot falls](imagenes/robot_cae.gif)
 
