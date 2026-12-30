@@ -1,0 +1,7 @@
+# Notas del banco 4: solo datos. Lo monta work/junta.py
+D 0x8000 0x90C0 casillas_2 Los fondos 4 y el del jefe
+F 0x8000 32
+D 0x90C0 0xA680 casillas_del_jefe El fondo del jefe y el jefe, 174 casillas
+F 0x90C0 32
+D 0xA680 0xC000 casillas_del_taller El marco del taller
+F 0xA680 32

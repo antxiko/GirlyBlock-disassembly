@@ -1,0 +1,36 @@
+0x4010 # INIT de la cabecera
+0x7CD5 # gancho H.KEYI, lo pone 0x4014
+0x408C # se mete en la pila en 0x40A3
+0x554E # se mete en la pila en 0x5549
+0x7767 # se entra saltando el push de 0x7767
+!tabla 0x5120 6 # una por clase de casilla, 0x4FC5
+!tabla 0x5557 64 # una por tipo de objeto, 0x554D
+0x44A3 # a la vuelta de los trozos que corren en 0xDE40
+0x44BC # se copia a 0xDE40
+0x44DE # es 0xDE62, dentro del anterior
+0x44F7 # 0xDE7B
+0x450D # se copia a 0xDE40
+0x4530 # se copia a 0xDE40
+0x4555 # se copia a 0xDE40
+0x456A # 0xDE55
+0x425E # se llega por una tabla de rutinas o desde otra de estas
+0x4449 # se llega por una tabla de rutinas o desde otra de estas
+0x45F5 # se llega por una tabla de rutinas o desde otra de estas
+0x4626 # se llega por una tabla de rutinas o desde otra de estas
+0x4854 # se llega por una tabla de rutinas o desde otra de estas
+0x4A1F # se llega por una tabla de rutinas o desde otra de estas
+0x4AE0 # se llega por una tabla de rutinas o desde otra de estas
+0x4E35 # se llega por una tabla de rutinas o desde otra de estas
+0x4E5C # no la llama nadie
+0x584B # no la llama nadie
+0x5851 # se llega por una tabla de rutinas o desde otra de estas
+0x5879 # se llega por una tabla de rutinas o desde otra de estas
+0x59D1 # se llega por una tabla de rutinas o desde otra de estas
+0x5A04 # se llega por una tabla de rutinas o desde otra de estas
+0x5AEE # se llega por una tabla de rutinas o desde otra de estas
+0x4272 # se llega por una tabla de rutinas o desde otra de estas
+0x4528 # 0xDE5B: a donde vuelve la llamada al NGA, en IY
+0x58FE # no la llama nadie
+0x607F # se llega por una tabla de rutinas o desde otra de estas
+0x7872 # no la llama nadie
+!tabla 0x5009 32 # una por casilla

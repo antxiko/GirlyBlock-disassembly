@@ -1,0 +1,17 @@
+# Notas del banco 6: solo datos. Lo monta work/junta.py
+D 0x8000 0x9200 mapa 144 filas de 32 casillas. De 0xC0 a 0xDF, el numero de la puerta
+F 0x8000 32
+D 0x9200 0xA780 casillas_del_mapa 172 casillas de 8x8
+F 0x9200 32
+D 0xA780 0xAA00 casillas_en_blanco Ceros
+D 0xAA00 0xAE00 casillas_de_las_puertas 32 veces la misma esquina de edificio: el numero no se ve
+F 0xAA00 32
+D 0xAE00 0xB000 relleno A 0xFF
+D 0xB000 0xB400 fotos_de_piernas Cuatro dibujos de 32x16 a cuatro bits, para el taller
+F 0xB000 32
+D 0xB400 0xB800 fotos_de_cuerpos Cuatro dibujos de 32x16 a cuatro bits, para el taller
+F 0xB400 32
+D 0xB800 0xBC00 fotos_de_armas Cuatro dibujos de 32x16 a cuatro bits, para el taller
+F 0xB800 32
+D 0xBC00 0xC000 fotos_de_opciones Cuatro dibujos de 32x16 a cuatro bits, para el taller
+F 0xBC00 32

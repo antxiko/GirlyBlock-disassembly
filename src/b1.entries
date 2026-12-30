@@ -1,0 +1,9 @@
+0x8000 # cada interrupcion: desde 0x7D01
+0x8520 # apaga: desde 0x7D24
+0x8524 # calla: desde 0x7D35
+0x8540 # toca A: desde 0x7D51
+0x86A5 # pausa: desde 0x7D62
+0x86AB # sigue: desde 0x7D73
+0x810E # se mete en la pila en 0x811B
+!tabla 0x8127 29 # las ordenes de la partitura, 0x8126
+0x8898 # el sonido 0 es programa, por el jp (hl) de 0x8562

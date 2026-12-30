@@ -1,0 +1,3058 @@
+# Notas del banco 0. L nombre, C comentario, B cabecera, D datos, F anchura. Lo monta work/junta.py
+D 0x4000 0x4010 cabecera "AB", la direccion de inicio y ceros
+F 0x4000 2,w1,12
+D 0x4164 0x4173 orden_borra_textos Una orden del VDP: a cero de la linea 128 a la 191
+F 0x4164 15
+D 0x4332 0x4338 nombre_en_la_red CMP001
+F 0x4332 6
+D 0x43E7 0x43ED seis_ceros La experiencia y el montaje, en letras
+F 0x43E7 6
+D 0x45D8 0x45E0 marcas THE, con espacio: asi se reconoce a Dires. G.B.: la marca de este juego en su SRAM
+F 0x45D8 4
+D 0x4686 0x468E sumas_de_los_bancos La suma de cada banco de 16 KB, del 0 al 7
+F 0x4686 8
+D 0x468E 0x468F un_byte No lo lee nadie
+F 0x468E 1
+D 0x468F 0x4836 textos Fila, columna, letras y 0xFF; otro 0xFF los acaba
+F 0x468F 16
+D 0x4CBA 0x4E1D textos_del_taller De 19 en 19 el titulo; de seis en seis, nombres y letreros; y tres numeros por pieza
+F 0x4CBA 16
+D 0x5009 0x5049 rutina_de_cada_puerta 32 direcciones: garaje, combate o el jefe
+F 0x5009 w1
+D 0x5120 0x512C rutina_de_cada_casilla Suelo, pared y las cuatro esquinas de una puerta
+F 0x5120 w1
+D 0x512C 0x51D8 clase_de_cada_casilla De las 172 casillas del mapa: 0 suelo, 1 pared, 2 a 5 puerta
+F 0x512C 16
+D 0x51D8 0x521A ficha_de_cada_puerta 33 direcciones; la ultima es donde se empieza
+F 0x51D8 w1
+D 0x521A 0x551C puertas Fila del mapa entre cuatro, hasta donde sube la pantalla, Y, X; y los combates, cuantos robots y ladrillos, colores y fondo, y cuatro bytes por enemigo: clase, montaje, experiencia y colores
+F 0x521A 16
+D 0x5557 0x55D7 rutina_de_cada_tipo 64 direcciones
+F 0x5557 w1
+D 0x5B99 0x5BF0 letreros_del_marcador Fila, columna, color y letras
+F 0x5B99 16
+D 0x6243 0x6343 que_pulsa 256 situaciones: lo que cambia respecto a ir hacia el otro
+F 0x6243 16
+D 0x6343 0x6443 que_pulsa_segun_las_piernas 64 situaciones para cada juego de piernas
+F 0x6343 16
+D 0x66CD 0x66D4 orden_copia_figura El final de la orden del VDP: 256 x 1 puntos, de golpe
+F 0x66CD 7
+D 0x6793 0x67B3 ficha_del_rayo 32 bytes
+F 0x6793 16
+D 0x683A 0x687A fichas_de_los_ladrillos Uno o dos
+F 0x683A 16
+D 0x6B0F 0x6B17 velocidades_de_los_pedazos Cuatro bytes para cada uno: Y y X
+F 0x6B0F w2
+D 0x6D01 0x6E01 fichas_de_los_tiros Los cuatro del jugador y los cuatro del contrario
+F 0x6D01 16
+D 0x6E01 0x6E21 ficha_de_la_bomba 32 bytes
+F 0x6E01 16
+D 0x6E21 0x6E41 ficha_del_premio 32 bytes
+F 0x6E21 16
+D 0x6E5E 0x6E9E senos Dieciseis angulos: seno y coseno por 256
+F 0x6E5E w2
+D 0x6F5B 0x6F7B ficha_del_gusano 32 bytes
+F 0x6F5B 16
+D 0x7003 0x7023 ficha_de_la_bola 32 bytes
+F 0x7003 16
+D 0x7038 0x7058 ficha_de_la_torreta 32 bytes
+F 0x7038 16
+D 0x717B 0x7183 sitios_del_jefe Cuatro parejas de Y y X, tres sitios: los de los focos
+F 0x717B 2
+D 0x71C9 0x7209 fichas_del_jefe El jefe y sus focos
+F 0x71C9 16
+D 0x7324 0x732E sitios_de_las_balas Cinco parejas de Y y X
+F 0x7324 2
+D 0x732E 0x734E ficha_de_la_bala 32 bytes
+F 0x732E 16
+D 0x73EE 0x7456 ordenes_del_jefe Ocho ordenes del VDP de trece bytes: el ojo, los tres focos y los cuatro trozos que lo tapan
+F 0x73EE 13
+D 0x7487 0x74F5 dibujo_del_jefe 22 x 5 casillas; las suyas empiezan en la 0x486 del banco 4
+F 0x7487 22
+D 0x7766 0x7767 medio_cp Con el byte de detras hace un `cp 0xE5`, y asi no se repite el `push hl` al llegar desde arriba
+F 0x7766 1
+D 0x7780 0x77FE textos_de_la_clave YOUR PASSWORD, INPUT PASSWORD y las letras. < y = son flechas y ? es terminar
+F 0x7780 16
+D 0x7901 0x7913 registros_del_vdp Nueve parejas de registro y valor: SCREEN 5, sprites de 16x16, 0xB000 y 0xBA00
+F 0x7901 2
+D 0x7C75 0x7C7C orden_copia_letra El final de la orden: 8 x 8 puntos sin pintar el cero
+F 0x7C75 7
+D 0x7C82 0x7C91 orden_borra_vram Las dos paginas de 256 lineas a cero
+F 0x7C82 15
+D 0x7FEC 0x7FF0 relleno A 0xFF
+F 0x7FEC 4
+D 0x7FF7 0x8000 relleno_2 A 0xFF
+F 0x7FF7 9
+B 0x4010 El arranque: gancho de interrupcion, memoria a cero, que hay en las otras ranuras y la primera pantalla
+L 0x4010 inicio INIT de la cabecera
+C 0x4010 sin interrupciones mientras se cambia el gancho
+C 0x4011 la pila, por debajo del area de la BIOS
+C 0x4014 en memoria F1 C3: `pop af`, que tira la vuelta a la BIOS, y el codigo de `jp`
+C 0x4017 en H.KEYI, por donde la BIOS pasa en cada interrupcion
+C 0x401A la rutina de cada cuadro, 0x7CD5
+C 0x401D es la direccion de ese `jp`
+C 0x4020 de 0xE000 a 0xE567, todas las variables
+C 0x4023 los avisos del jugador
+C 0x4029 el primer cero, que ldir va copiando
+C 0x402B hasta 1.384 bytes
+C 0x402D la ranura de la pagina 1 esta en los bits 2 y 3
+C 0x4030 dos veces a la derecha
+C 0x4032 se queda con esos dos bits
+C 0x4037 EXPTBL, la tabla de ranuras ampliadas de la BIOS
+C 0x403D el bit 7 dice si esta ranura esta ampliada
+C 0x403F y se junta con el numero de ranura
+C 0x4041 cuatro bytes mas alla, que subranura tiene puesta cada una
+C 0x4046 la de la pagina 1
+C 0x4048 ya es un numero de los que quiere ENASLT
+C 0x4049 donde esta este cartucho: hace falta para volver despues de mirar otras ranuras
+C 0x404C ya se puede: el gancho esta puesto
+C 0x404D el adaptador de red de THE LINKS
+C 0x4050 el cartucho Dires, para guardar en su SRAM
+C 0x4053 y comprueba la propia ROM, banco a banco
+C 0x4056 THE LINKS PRESENTS
+L 0x4059 al_titulo Aqui se vuelve al acabar una partida
+C 0x4059 espera a que se pulse un boton
+L 0x405C otra_partida Partida nueva
+C 0x405C experiencia 0 y montaje 0x10: dos piernas, primer cuerpo, segunda arma
+C 0x405F el robot del jugador 1
+C 0x4062 y el del 2
+C 0x4065 las vidas
+C 0x4068 tres vidas
+C 0x406A si el titulo hay que dibujarlo
+C 0x406D el proximo menu se dibuja entero
+C 0x406F la puerta
+C 0x4072 la 32 no es una puerta: es el sitio donde se empieza
+L 0x4074 menu_principal 1 PLAYER o 2 PLAYERS
+C 0x4074 se vuelve aqui desde cualquier sitio, asi que la pila empieza de nuevo
+C 0x4077 la direccion de vuelta de lo que se elija
+C 0x407B el texto de 1 PLAYER y 2 PLAYERS
+C 0x407E dos opciones; vale cualquiera de los dos mandos
+C 0x4084 con el boton B, al mismo menu
+C 0x4085 la primera opcion
+C 0x4089 un combate de dos
+L 0x408C menu_de_uno BATTLE MODE, CONSTRUCTION, PASSWORD y LINKS
+C 0x408C 0xFF, un jugador; 0, dos
+C 0x408F un solo jugador
+C 0x4091 si se juega por la red
+C 0x4094 y sin red
+C 0x4099 cuatro opciones, con el mando 1
+C 0x409F el boton B vuelve al menu de antes
+C 0x40A0 funde a negro lo de abajo y deja el titulo
+C 0x40A3 al terminar lo que se elija, otra vez a este menu
+C 0x40A6 como si se hubiera llamado desde alli
+C 0x40A7 0, BATTLE MODE: la partida
+C 0x40AC 1, CONSTRUCTION: montar el robot
+C 0x40B1 2, PASSWORD
+C 0x40B6 3, LINKS: por el modem
+L 0x40B9 menu_de_dos Cada jugador elige robot y se empieza
+C 0x40B9 0xFF, un jugador; 0, dos
+C 0x40BE NORMAL, CONSTRUCTION y PASSWORD para el jugador 1
+C 0x40C1 tres opciones, mando 1
+C 0x40C4 pide el robot del jugador 1
+C 0x40C8 lo mismo para el jugador 2
+C 0x40CB tres opciones, mando 2
+C 0x40CE y el del 2
+C 0x40D2 si el titulo hay que dibujarlo
+C 0x40D7 al acabar el combate se vuelve a preguntar
+L 0x40DB un_combate_suelto Con el fondo y los colores de siempre
+C 0x40DB los colores del fondo de combate
+C 0x40DE los colores del fondo
+C 0x40E1 la pantalla de la calle con la escalera
+C 0x40E4 con esos dos, el fondo y los colores
+C 0x40E7 y a pelear
+L 0x40EA pide_robot El menu de un jugador, en el modo de dos
+C 0x40EE NORMAL: se queda con el robot que tenga
+C 0x40F4 CONSTRUCTION
+C 0x40F9 PASSWORD
+L 0x40FC menu Dibuja el menu de HL y devuelve en A la opcion; acarreo si se sale con el boton B
+C 0x40FC los textos
+C 0x40FF C, que mando manda; B, cuantas opciones
+C 0x4106 y espera la eleccion
+C 0x4109 la opcion elegida se guarda mientras se borra
+C 0x410A solo se apagan siete colores: los del titulo se quedan
+L 0x4115 menu_dibuja El titulo, los textos y el fundido
+C 0x4115 si hay que dibujarlo todo o solo cambiar los textos
+C 0x411B pantalla nueva
+C 0x411E el titulo empieza en la fila 32 de la pantalla
+C 0x4124 diez filas de casillas: las letras sin el robot
+C 0x4126 de dos bytes por casilla
+C 0x4129 los colores azules del menu
+L 0x4131 menu_solo_textos El titulo ya esta puesto
+C 0x4131 sin interrupciones del VDP
+C 0x4134 calla lo que sonara
+C 0x4137 una orden del VDP que borra de la linea 128 a la 191
+C 0x4143 solo cambian los colores de los textos
+L 0x4146 menu_textos
+C 0x4146 los textos del menu
+C 0x414D solo en el menu de CONTINUE se ensenian las vidas
+C 0x4154 ya se puede ver
+C 0x4157 si el titulo hay que dibujarlo
+C 0x415A la proxima vez basta con los textos
+C 0x415C la musica del menu
+L 0x4173 menu_vidas El numero de vidas junto a CONTINUE
+C 0x4176 fila 18, columna 20
+C 0x4179 las vidas
+C 0x417C en dos cifras
+L 0x417F menu_elige Mueve la bola con arriba y abajo hasta que se pulse un boton
+C 0x417F la bola, delante de la primera opcion
+C 0x4185 la opcion que toca
+C 0x4188 empieza en la primera
+L 0x418A menu_cuadro
+C 0x418D lo que se pulsa y lo que se pulsaba, mando 1
+C 0x4190 lo mismo del mando 2
+C 0x4197 0, solo el mando 1; 1, solo el 2; 0xFF, los dos
+C 0x419E mando 1
+L 0x41A0 menu_cuadro_2
+C 0x41A3 los dos a la vez
+L 0x41A9 menu_cuadro_3
+C 0x41A9 el boton A
+C 0x41AD si ya estaba pulsado en el cuadro de antes no cuenta
+C 0x41AF sigue sin soltarlo
+C 0x41B1 el pitido de elegir
+C 0x41B6 la opcion que toca
+L 0x41BB menu_cuadro_4
+C 0x41BB el boton B
+C 0x41BF tambien tiene que estar recien pulsado
+C 0x41C3 sonido 0x16: elegir o coger un premio
+C 0x41C8 acarreo: se sale sin elegir
+L 0x41CA menu_mueve
+C 0x41CB arriba y abajo son los bits 0 y 1: solo cuenta si hay uno y no los dos
+C 0x41CF ni arriba ni abajo
+C 0x41D1 y si ha cambiado desde el cuadro de antes
+C 0x41DA el bit 0 es arriba
+C 0x41DC la opcion que toca
+C 0x41E2 desde la primera, hacia arriba, se pasa a la ultima
+C 0x41E5 cuantas opciones
+L 0x41EC menu_mueve_2
+C 0x41EC una mas abajo
+C 0x41ED cuantas opciones
+C 0x41F0 desde la ultima, hacia abajo, a la primera
+C 0x41F3 vuelve a la primera
+L 0x41F5 menu_bola
+C 0x41F6 las opciones van en las filas 18, 19...
+C 0x41F9 y la bola, en la columna 20
+C 0x41FE el pitido de moverse
+C 0x4203 y a esperar otra vez
+L 0x4205 presenta THE LINKS PRESENTS, y espera unos dos segundos
+C 0x4205 pantalla nueva
+C 0x4208 el letrero
+C 0x420E el fondo azul
+C 0x4211 si alguna suma de la ROM no cuadra, otros colores
+C 0x4215 la suma esta bien
+C 0x4217 la paleta de cuando no lo esta
+L 0x421A presenta_2
+C 0x4220 la musica de esta pantalla
+C 0x4225 96 cuadros
+L 0x4228 presenta_3
+C 0x4228 guarda la cuenta
+C 0x422C un cuadro menos
+C 0x4230 hasta cero
+C 0x4232 funde y sigue
+L 0x4235 titulo El titulo grande: el robot y GIRLY BLOCK
+C 0x4238 una pantalla entera del banco 1
+C 0x423E sus colores
+C 0x4247 la musica del titulo
+L 0x424C titulo_espera
+C 0x424F el mando 1
+C 0x4252 los dos mandos valen
+C 0x4253 el mando 2
+C 0x4256 cualquiera de los dos
+C 0x4257 el boton A
+B 0x425E Los finales de la partida de un jugador
+L 0x425E gana Ha caido el ultimo jefe: GREAT!
+C 0x425E YOU DESTROYED OMEGA. AND RESCUED THE GIRL'S LIFE...
+C 0x4264 la musica del final
+C 0x4269 hasta 3.840 cuadros, o un boton
+C 0x426F vuelve a empezar por el titulo
+L 0x4272 pierde El robot del jugador ha caido
+C 0x4272 NO! NO! OH! MY GOD!...
+C 0x4278 y los puntos
+C 0x427B si era la ultima vida se pone tambien GAME OVER
+C 0x427E queda una
+C 0x4283 la musica de la derrota
+C 0x4288 1.024 cuadros, o un boton
+C 0x428E si nadie pulsa, al titulo
+C 0x4291 las vidas
+C 0x4294 una vida menos
+C 0x4295 las vidas
+C 0x4298 sin vidas, partida nueva
+L 0x429B pregunta_si_sigue CONTINUE o NEW GAME
+C 0x429B si se ensenian las vidas
+C 0x42A0 los dos textos
+C 0x42A3 dos opciones con el mando 1
+C 0x42A9 si se ensenian las vidas
+C 0x42AE el boton B no vale aqui: vuelve a preguntar
+C 0x42B0 CONTINUE vuelve al menu de un jugador, con la experiencia y el montaje de antes
+C 0x42B3 NEW GAME lo pone todo a cero
+L 0x42B6 pone_game_over
+L 0x42BC pone_puntos SCORE y cinco cifras
+C 0x42C5 los puntos no se han ido sumando: se calculan ahora
+C 0x42C8 en letras, en 0xC806
+C 0x42D1 los puntos, en letras
+C 0x42D4 cinco cifras de color 2
+L 0x42D7 pone_puntos_2
+C 0x42D8 lo que falta y el color
+C 0x42D9 la cifra
+C 0x42DD y a la siguiente
+L 0x42E6 pantalla_de_textos Borra, escribe los textos de DE y los ensenia
+C 0x42E7 pantalla nueva
+C 0x42EB los textos
+C 0x42EE los colores del menu
+B 0x42F7 LINKS: el combate contra un robot que llega por el modem. Comprobado hasta la pantalla de entrada del adaptador; lo de detras, solo leido
+L 0x42F7 por_la_red
+C 0x42F7 si esta el adaptador de red
+C 0x42FA sin el adaptador de red en una ranura la opcion no hace nada
+C 0x4305 el programa del adaptador trabaja en SCREEN 2
+C 0x4308 olvida las teclas pulsadas
+C 0x430B deja en 0xC800 el nombre del programa, los puntos y el robot
+C 0x430E y le da el mando al cartucho de red
+C 0x4311 de lo que ha dejado alli sale el robot contrario
+C 0x4314 0xFF, un jugador; 0, dos
+C 0x4319 si se juega por la red
+C 0x431C combate suelto contra la maquina
+L 0x4321 red_ficha Lo que se le pasa al adaptador, desde 0xC800
+C 0x4321 CMP001, el nombre de este programa en la red
+C 0x4324 lo que se manda por la red
+C 0x4327 seis letras
+L 0x4338 calcula_puntos HL = (puerta x 256 + experiencia cambiada de signo) x 8
+C 0x4338 H, la ultima puerta que se ha pisado
+C 0x433B la experiencia
+C 0x433E cuanta mas se tiene, menos puntos
+C 0x4341 por ocho
+C 0x4344 la ficha del robot del jugador 1; antes, los puntos
+L 0x4348 red_lee_ficha
+L 0x434B red_ficha_letras
+L 0x4354 puntos_a_letras Los puntos en cinco letras, con espacios delante
+C 0x4354 los puntos
+C 0x4357 10.000
+C 0x435A empieza en -1 para que la primera resta cuente 0
+L 0x435C puntos_a_letras_2
+C 0x435C una vez mas
+C 0x435E cabe otra
+C 0x4362 le devuelve la que sobraba
+C 0x4364 la cifra en ASCII
+C 0x4366 la primera cifra
+C 0x4369 1.000
+L 0x436E puntos_a_letras_3
+C 0x4378 la segunda cifra
+C 0x437B 100
+L 0x4380 puntos_a_letras_4
+C 0x438A la tercera cifra
+C 0x438D 10
+L 0x4392 puntos_a_letras_5
+C 0x439C la cuarta cifra
+C 0x43A2 la quinta cifra
+C 0x43A5 los puntos, en letras
+C 0x43A8 los ceros de delante, menos el ultimo, a espacios
+L 0x43AA puntos_a_letras_6
+C 0x43AB es un cero
+C 0x43AD en cuanto hay otra cifra se deja
+C 0x43AE un espacio
+L 0x43B4 experiencia_a_letras
+C 0x43B4 seis ceros de partida
+C 0x43B7 la experiencia, en letras
+C 0x43BF HL, detras de los seis ceros
+C 0x43C0 la experiencia del jugador 1
+C 0x43C3 cuantas centenas
+L 0x43C5 experiencia_a_letras_2
+C 0x43C6 las centenas
+C 0x43C8 cabe otra
+C 0x43CA lo que sobro
+C 0x43D0 centenas, en letra
+C 0x43D3 cuantas decenas
+L 0x43D5 experiencia_a_letras_3
+C 0x43D6 las decenas
+C 0x43E0 decenas, en letra
+C 0x43E3 y lo que queda, las unidades
+L 0x43ED montaje_a_letras Las cuatro piezas, una cifra cada una
+C 0x43ED el montaje, en letras
+C 0x43F0 el montaje del jugador 1
+L 0x43F6 montaje_a_letras_2
+C 0x43F7 dos bits por pieza
+C 0x43FC la pieza siguiente
+L 0x4404 red_saca_robot
+L 0x440A letras_a_experiencia
+C 0x440A la experiencia del que llega
+C 0x4411 centenas por diez, mas decenas...
+C 0x4412 por dos
+C 0x4415 mas ocho veces: diez
+C 0x4425 mas las unidades
+C 0x4426 es la del contrario
+L 0x442A letras_a_montaje
+C 0x442A el montaje, en letras
+L 0x442F letras_a_montaje_2
+C 0x4430 de letra a numero
+C 0x4432 dos bits de cada letra, de abajo arriba
+C 0x443C juntas otra vez en un byte
+B 0x4440 Guardar en otro cartucho: la SRAM de Dires (Bothtec, 1987), si esta en la otra ranura
+L 0x4440 carga_de_dires Trae los 16 bytes del robot; acarreo si no hay cartucho
+C 0x4440 desde 0x8640, en la SRAM del otro cartucho
+C 0x4443 a la ficha del jugador 1
+L 0x4449 guarda_en_dires
+C 0x4449 la ficha del jugador 1
+C 0x444C a la SRAM
+L 0x444F pasa_por_dires
+C 0x444F si se puede guardar en Dires
+C 0x4452 0, no lo hay
+L 0x445A busca_la_red
+C 0x445A la rutina que mira ranura por ranura
+L 0x4463 llama_a_la_red
+C 0x4463 la ranura de este cartucho
+C 0x4466 la ranura a la que tiene que volver
+C 0x446C y la direccion
+L 0x4478 busca_dires
+L 0x4481 copia_con_dires De HL a DE, con la SRAM puesta en la pagina 2
+C 0x4481 de donde copiar
+C 0x4484 a donde copiar
+B 0x4491 Los trozos que cambian las ranuras de su propia pagina no pueden correr en la ROM: se copian a 0xDE40 y se saltan
+L 0x4491 corre_en_ram Copia BC bytes de HL a 0xDE40 y sigue alli
+C 0x4491 nada puede interrumpir ahora
+C 0x4492 un `ret` en el gancho: la rutina de cada cuadro esta en la pagina que se va a quitar
+C 0x4494 H.KEYI, de la BIOS
+C 0x4497 la pila, para volver
+C 0x449E copia
+C 0x44A0 sigue en la RAM
+L 0x44A3 vuelve_de_ram
+C 0x44A3 la pila, para volver
+C 0x44A7 otra vez `pop af` en el gancho
+C 0x44A9 H.KEYI, de la BIOS
+C 0x44AC la ranura de este cartucho
+C 0x44AF la pagina 2, de este cartucho
+C 0x44B4 los registros del VDP, como los quiere el juego
+C 0x44B7 y el PSG callado
+L 0x44BC ram_busca_la_red Corre en 0xDE40
+C 0x44BC se da por supuesto que esta
+C 0x44C1 las cuatro ranuras sin ampliar, de la 3 a la 0
+C 0x44C3 0xDE62: es la rutina de mas abajo, 0x44DE
+C 0x44CA y las dieciseis subranuras
+C 0x44D7 si esta el adaptador de red
+C 0x44DA no hay ninguno
+L 0x44DE ram_es_la_red Mira la ranura A; si es el adaptador, no vuelve
+C 0x44DF en la pagina 1
+C 0x44E4 algo que se escribe en 0x7FC4 y 0x7FC6 del adaptador, antes de leer
+C 0x44EC en la cabecera del NGA hay aqui un numero de version en letras
+C 0x44EF de '1'
+C 0x44F3 a '3'
+L 0x44F7 ram_no_es_la_red
+L 0x44F9 ram_no_es_la_red_2
+C 0x44F9 encontrado: quita la direccion de vuelta
+C 0x44FF una rutina suya, 0x4180
+L 0x4502 ram_no_es_la_red_3
+C 0x4502 y otra vez este cartucho en la pagina 1
+L 0x450D ram_llama_a_la_red Corre en 0xDE40
+C 0x4510 tambien quita el gancho de reloj, H.TIMI
+C 0x4513 en que ranura esta el adaptador
+C 0x451C a donde volvera: a 0xDE5B
+C 0x4520 la direccion a la que salta el `jp` de su tabla
+C 0x4523 0x29 bytes mas alla
+L 0x4528 ram_vuelta_de_la_red Es 0xDE5B
+C 0x4528 otra entrada de la tabla del adaptador
+L 0x4530 ram_copia_con_dires Corre en 0xDE40
+C 0x4533 H.TIMI, de la BIOS
+C 0x4536 la ranura de Dires
+C 0x4539 en la pagina 2: ahi asoma su SRAM
+C 0x453E de donde copiar
+C 0x4541 a donde copiar
+C 0x4545 los 16 bytes de una ficha
+C 0x454A la ranura de este cartucho
+L 0x4555 ram_busca_dires Corre en 0xDE40
+C 0x4555 se da por supuesto que esta
+C 0x455A cuatro ranuras y, por este camino, ninguna subranura
+C 0x4563 si se puede guardar en Dires
+L 0x456A ram_es_dires Mira la ranura A; si es Dires, no vuelve
+C 0x4570 0xDEC3 son las letras THE, con su espacio, de 0x45D8
+C 0x4573 en Dires, aqui empieza THE LINKS PRESENTS
+C 0x4576 cuatro letras
+L 0x4578 ram_es_dires_2
+C 0x457A no es la misma
+C 0x4580 las cuatro iguales
+L 0x4582 ram_no_es_dires
+L 0x4584 ram_dires_hallado
+C 0x4585 la ranura de Dires
+C 0x458D el banco 16 del otro cartucho es la SRAM
+C 0x4592 prueba a escribir y leer en 0x862C
+C 0x459C y lo contrario
+C 0x45A1 deja lo que habia
+C 0x45A2 ya hay algo de este juego: G.B.
+L 0x45A7 ram_dires_hallado_2
+C 0x45A7 compara la marca
+C 0x45AD la siguiente
+L 0x45B1 ram_dires_hallado_3
+C 0x45B1 si no, pone la marca G.B.
+C 0x45BF y borra los 461 bytes de detras
+L 0x45C8 ram_sin_dires
+C 0x45CA no se podra guardar
+L 0x45CD ram_sin_dires_2
+C 0x45CD la ranura de este cartucho
+B 0x45E0 Esperas y fundidos
+L 0x45E0 funde_a_negro Conserva A y el acarreo
+L 0x45E9 espera_al_fundido
+L 0x45EA espera_al_fundido_2
+C 0x45EA un cuadro
+C 0x45ED 0, ya ha terminado
+L 0x45F5 espera_un_boton BC cuadros como mucho; acarreo si nadie pulsa
+C 0x45FE se ha acabado el tiempo
+C 0x4600 el mando 1
+C 0x4603 el boton A, y que no viniera pulsado
+C 0x4609 la cuenta, otra vez a su sitio
+L 0x460C espera_un_boton_2
+L 0x4615 quita_los_textos Funde los colores de los textos y deja el titulo
+C 0x4616 nueve colores desde el 7
+C 0x461F si el titulo hay que dibujarlo
+L 0x4626 espera_y_funde Un boton y a negro
+C 0x4629 el mando 1
+L 0x4637 espera_y_funde_2
+C 0x463A el fundido: 1 enciende, 0xFF apaga, 0 parado
+L 0x4641 empieza_pantalla Apaga la imagen, calla y borra la VRAM
+C 0x4641 al final de un cuadro
+C 0x4644 sin interrupciones mientras se pinta
+C 0x4647 imagen apagada
+C 0x464D todo a cero
+C 0x4650 cuando el VDP acabe
+L 0x4653 ensenia_pantalla Quita los sprites y enciende la imagen
+L 0x465C comprueba_la_rom Suma cada banco de 16 KB y lo compara con una tabla
+C 0x465C ocho sumas, de un byte cada una
+C 0x465F se supone que esta bien
+C 0x4660 si la suma de la ROM no cuadra
+L 0x4663 suma_un_banco
+C 0x4663 pone el banco en 0x8000
+L 0x466B suma_un_byte
+C 0x466C byte a byte
+C 0x466F hasta 0xBFFF
+C 0x4674 lo que tendria que dar
+C 0x467B ocho bancos
+L 0x4680 suma_mal
+C 0x4680 alguna no cuadra: se nota en los colores de la primera pantalla
+C 0x4682 si la suma de la ROM no cuadra
+B 0x4836 CONSTRUCTION: montar el robot
+L 0x4836 construye Elige las cuatro piezas; a E430 le dice de que jugador
+L 0x4839 construye_otra_vez
+C 0x483C 1: las piernas, que se llaman MOVING UNIT
+C 0x483F 2: el cuerpo, BASIC UNIT
+C 0x4842 3: el arma
+C 0x4845 4: la opcion
+C 0x4848 OK ? Y o N
+C 0x484B N, desde el principio
+C 0x484D apunta las cuatro piezas en un byte
+L 0x4851 construye_otra_vez_2
+L 0x4854 garaje El que hay en el mapa: ensenia ademas la clave
+C 0x4857 REMAKE ? Y o N
+L 0x485A garaje_otra_vez
+C 0x4860 aqui el cuerpo no se puede cambiar
+C 0x4871 al final, la clave
+L 0x4874 pregunta_si_remonta
+C 0x4877 Y
+C 0x4879 N: no se toca nada, pero la clave se ensenia
+L 0x487C construye_pantalla
+C 0x487F el marco del taller, 24 filas
+C 0x4888 que mando o que jugador
+L 0x4891 construye_pantalla_2
+C 0x4897 sonido 0x08: la musica del taller y de la clave
+L 0x489F construye_ficha El dibujo vacio y las piezas que lleva ahora
+C 0x48A5 el byte del montaje
+C 0x48A8 que mando o que jugador
+C 0x48AE el montaje del robot 2
+L 0x48B1 construye_desmonta
+C 0x48B2 la opcion
+L 0x48B7 construye_desmonta_2
+C 0x48B9 dos bits por pieza, empezando por la opcion
+C 0x48BF en 0xE463, 0xE462...
+C 0x48C6 PLAYER n'S G-B.
+C 0x48D7 que mando o que jugador
+C 0x48DA el numero del jugador
+C 0x48E2 WEIGHT
+L 0x48F2 construye_borra La ventana de la derecha
+C 0x48FB 120 lineas
+L 0x48FD construye_borra_2
+C 0x48FF 48 bytes: 96 puntos
+C 0x4902 a cero
+C 0x4908 una linea mas abajo
+L 0x490C construye_apunta
+C 0x490C el montaje del jugador 1
+C 0x490F que mando o que jugador
+C 0x4915 el montaje del robot 2
+L 0x4918 construye_apunta_2
+C 0x4918 las piernas
+L 0x491E construye_apunta_3
+C 0x491F de 0xE460 a 0xE463, dos bits cada una
+L 0x492A elige_piernas
+C 0x492A los cuatro dibujos, en el banco 6
+C 0x492D SELECT MOVING UNIT.
+L 0x4933 elige_piernas_pide
+C 0x4933 las piernas
+C 0x493B las piernas
+C 0x493F tres bytes por pieza
+C 0x4944 el tercero: el peso que aguantan (W.F.U.)
+C 0x4949 el peso que queda; de aqui no pasa a la partida
+C 0x494F el sitio de la pieza en curso, menos uno
+C 0x4954 el dibujo de la elegida
+C 0x4959 en la ventana de la derecha
+C 0x495F sonido 0x16: elegir o coger un premio
+L 0x4964 elige_cuerpo
+C 0x4967 SELECT BASIC UNIT.
+L 0x496D elige_cuerpo_2
+C 0x496D el cuerpo
+C 0x4975 el cuerpo
+C 0x497E el tercer byte es lo que pesa
+C 0x4982 el peso que queda
+C 0x4985 se resta de lo que aguantan las piernas, y nadie mira si falta
+C 0x4986 el peso que queda
+C 0x498C las piernas
+C 0x499C sonido 0x16: elegir o coger un premio
+L 0x49A1 elige_arma
+C 0x49A4 SELECT ARMS.
+L 0x49AA elige_arma_2
+C 0x49AA el arma
+C 0x49B2 el arma
+C 0x49BF el peso que queda
+C 0x49C3 el peso que queda
+C 0x49C9 el cuerpo
+C 0x49D9 sonido 0x16: elegir o coger un premio
+L 0x49DE elige_opcion
+C 0x49E1 SELECT OPTION UNIT.
+C 0x49E7 la opcion
+C 0x49ED la opcion
+C 0x49FA el peso que queda
+C 0x49FE el peso que queda
+C 0x4A04 la opcion
+C 0x4A07 con cuatro opciones no puede pasar
+C 0x4A0A el arma
+C 0x4A1A sonido 0x16: elegir o coger un premio
+L 0x4A1F garaje_cuerpo Resta el peso del cuerpo que ya lleva
+C 0x4A1F el cuerpo
+C 0x4A2C el peso que queda
+C 0x4A30 no puede pasar: las piernas que menos aguantan dejan 160 y el cuerpo que mas pesa son 60
+C 0x4A32 el peso que queda
+C 0x4A38 el sitio de la pieza en curso, menos uno
+C 0x4A48 las piernas
+L 0x4A58 garaje_pesa_demasiado Nunca se llega
+C 0x4A64 un pitido de error
+L 0x4A6D pregunta_ok Acarreo si se contesta N
+C 0x4A6D el mando 1
+C 0x4A71 el mando de quien este montando
+C 0x4A77 el mando 2
+L 0x4A7B pregunta_ok_textos
+C 0x4A7E OK ? (  Y   N )
+C 0x4A8E la opcion que toca
+L 0x4A91 pregunta_ok_cuadro
+C 0x4A94 el mando
+C 0x4A9A el boton A recien pulsado
+C 0x4AA3 sonido 0x16: elegir o coger un premio
+C 0x4AA8 la opcion que toca
+L 0x4AAF pregunta_ok_mueve
+C 0x4AAF el mando
+C 0x4AB3 izquierda o derecha, pero no las dos
+C 0x4AB9 el mando, en el cuadro de antes
+L 0x4ACD pregunta_ok_n
+L 0x4AD1 pregunta_ok_flecha
+C 0x4AD1 la opcion que toca
+C 0x4AD9 sonido 0x0A: moverse por un menu
+L 0x4AE0 pregunta_remonta REMAKE ?
+C 0x4AE0 el mando 1
+C 0x4AE4 que mando o que jugador
+C 0x4AEA el mando 2
+L 0x4AEE pregunta_remonta_2
+C 0x4B00 empieza en N
+C 0x4B02 la opcion que toca
+L 0x4B05 pregunta_remonta_3
+C 0x4B08 el mando
+C 0x4B0E el mando, en el cuadro de antes
+C 0x4B17 sonido 0x16: elegir o coger un premio
+C 0x4B1C la opcion que toca
+L 0x4B23 pregunta_remonta_4
+C 0x4B23 el mando
+C 0x4B2D el mando, en el cuadro de antes
+L 0x4B41 pregunta_remonta_5
+L 0x4B45 pregunta_remonta_6
+C 0x4B45 la opcion que toca
+C 0x4B4D sonido 0x0A: moverse por un menu
+L 0x4B54 elige_pieza Arriba y abajo, y el boton A; A = 0-3
+C 0x4B54 la opcion que toca
+C 0x4B57 el mando 1
+C 0x4B5B que mando o que jugador
+C 0x4B61 el mando 2
+L 0x4B65 elige_pieza_2
+C 0x4B65 la opcion que toca
+C 0x4B68 cada pieza ocupa cuatro filas
+L 0x4B72 elige_pieza_cuadro
+C 0x4B75 la fila 7 del teclado
+C 0x4B78 STOP: se sale del todo
+C 0x4B7C quita dos direcciones de vuelta
+L 0x4B82 elige_pieza_cuadro_2
+C 0x4B82 el mando
+C 0x4B88 el mando, en el cuadro de antes
+C 0x4B91 la opcion que toca
+L 0x4B96 elige_pieza_mueve
+C 0x4B96 el mando
+C 0x4BA0 el mando, en el cuadro de antes
+C 0x4BAB la opcion que toca
+C 0x4BB2 hacia arriba
+L 0x4BBB elige_pieza_baja
+L 0x4BC1 elige_pieza_flecha
+C 0x4BC1 la opcion que toca
+C 0x4BCE el pitido de moverse
+L 0x4BD5 pone_las_cuatro El titulo, los nombres, los letreros, las barras y los dibujos de cuatro piezas
+C 0x4BD6 al empezar un cuadro
+C 0x4BD9 arriba, que pieza se elige
+C 0x4BE6 los dibujos
+L 0x4BE9 pone_titulo_de_pieza
+C 0x4BEC 19 letras
+L 0x4BF2 pone_nombres
+L 0x4BF7 pone_nombres_2
+C 0x4BF9 seis letras cada uno
+C 0x4BFF la siguiente
+C 0x4C02 cuatro filas mas abajo
+L 0x4C08 pone_letreros SPEED, JUMP, W.F.U...
+L 0x4C0D pone_letreros_2
+L 0x4C10 pone_letreros_3
+C 0x4C15 seis letras
+C 0x4C1A debajo
+C 0x4C1F la pieza siguiente
+C 0x4C22 los tres letreros se repiten en las cuatro piezas; detras, los numeros
+L 0x4C28 pone_barras Tres numeros por pieza, en barras
+L 0x4C2D pone_barras_2
+L 0x4C2F pone_barras_3
+C 0x4C34 cada una de su color
+C 0x4C3C el numero
+C 0x4C43 el siguiente
+C 0x4C45 tres
+L 0x4C4C pone_dibujos Cuatro dibujos de 32x16
+C 0x4C52 el banco 6
+L 0x4C59 pone_dibujos_2
+C 0x4C59 guarda cuantos faltan
+C 0x4C5B al empezar un cuadro
+C 0x4C5F dos filas de cuatro casillas
+C 0x4C62 las cuatro de arriba
+C 0x4C6B a la fila siguiente: siete lineas y media
+C 0x4C78 las cuatro de abajo
+C 0x4C7E cuatro filas mas abajo
+C 0x4C80 cuatro piezas
+L 0x4C83 pone_un_dibujo
+C 0x4C86 el banco del mapa y las fotos del taller
+C 0x4C97 la segunda fila de casillas, 1.008 bytes mas alla
+L 0x4CA7 pone_peso La barra del peso que queda
+L 0x4CAC pone_barra
+C 0x4CAD un punto por cada 16
+B 0x4E1D BATTLE MODE: andar por el mapa. Cada edificio es una puerta: un combate, un garaje o el jefe
+L 0x4E1D partida
+C 0x4E1D ninguna puerta visitada
+L 0x4E20 a_la_calle Se vuelve aqui al salir de cada edificio
+L 0x4E23 calle_cuadro
+C 0x4E26 lo que se pulsa
+C 0x4E29 andar, si se puede
+C 0x4E2C el mapa que se ve
+C 0x4E2F y el sprite
+L 0x4E35 sal_de_la_calle
+C 0x4E38 el mapa, a su sitio: R#23 a cero
+L 0x4E3E calle_prepara
+C 0x4E3E la ficha de la puerta
+C 0x4E4B las marcas de las puertas, dos bytes cada una
+L 0x4E5C marca_puerta No la llama nadie
+C 0x4E61 las puertas ya visitadas
+C 0x4E65 como si ya se hubiera entrado en la puerta A
+L 0x4E68 busca_puerta La ficha de la puerta en la que se esta
+C 0x4E68 la puerta
+C 0x4E6F 33 direcciones
+C 0x4E72 dos bytes por direccion
+C 0x4E77 la ficha de la puerta
+L 0x4E7B sale_de_la_puerta
+C 0x4E7B la ficha de la puerta
+C 0x4E7E la fila del mapa, de cuatro en cuatro
+C 0x4E81 por 128: ya es cuantas casillas hay que saltar
+C 0x4E85 la fila del mapa donde empieza la pantalla
+C 0x4E8B la Y en el mapa
+C 0x4E8E donde aparece: la Y
+C 0x4E90 y la X
+C 0x4E95 la musica de la calle
+L 0x4E9A calle_pantalla
+C 0x4EA0 se empieza con 64 lineas por encima de lo que se ve
+C 0x4EA3 cuanto ha subido el mapa
+C 0x4EAC el banco de los sprites
+C 0x4EB1 los sprites del robot andando, banco 7
+C 0x4EB7 cuatro direcciones, dos pasos, dos colores
+C 0x4EC0 el dibujo del que anda
+C 0x4EC3 los colores de la calle
+L 0x4ED2 pinta_mapa 32 x 32 casillas: la pagina entera de 256 lineas
+C 0x4ED2 la fila del mapa donde empieza la pantalla
+C 0x4ED5 el mapa, al principio del banco 6
+L 0x4EDF pinta_mapa_fila
+L 0x4EE1 pinta_mapa_casilla
+C 0x4EE1 guarda la casilla y lo que falta
+C 0x4EE8 la casilla de la derecha
+C 0x4EE9 hasta 32
+C 0x4EEC siete lineas de la VRAM: a la fila siguiente
+L 0x4EF5 pone_casilla_del_mapa
+C 0x4EF5 el banco del mapa y las fotos del taller
+C 0x4EFE por 32 bytes
+C 0x4F03 las casillas del mapa empiezan en 0x9200
+C 0x4F08 el banco del mapa y las fotos del taller
+C 0x4F0D en la VRAM
+L 0x4F10 calle_mando Hacia donde y con que dibujo
+C 0x4F13 cuanto se mueve
+C 0x4F16 el mando 1
+C 0x4F1A arriba y abajo mandan sobre los lados
+L 0x4F21 calle_sube_baja
+C 0x4F26 dibujos 0 y 4: de espaldas
+L 0x4F2B calle_sube_baja_2
+C 0x4F2F de frente
+L 0x4F34 calle_sube_baja_3
+C 0x4F36 cuanto se mueve
+C 0x4F39 la Y en la pantalla...
+C 0x4F3C cuanto ha subido el mapa
+C 0x4F40 cada cuatro puntos cambia de paso, contando lo que se ha movido el mapa
+C 0x4F41 el bit 2
+L 0x4F49 calle_dibujo
+C 0x4F49 el dibujo del que anda
+C 0x4F4C si se mueve en vertical no mira los lados
+L 0x4F4E calle_lados
+C 0x4F53 hacia la izquierda
+L 0x4F58 calle_lados_2
+C 0x4F5C hacia la derecha
+L 0x4F61 calle_lados_3
+C 0x4F63 cuanto se mueve de lado
+C 0x4F66 la X en el mapa
+L 0x4F71 calle_lados_4
+C 0x4F71 el dibujo del que anda
+L 0x4F75 calle_anda Un punto, si la casilla deja
+C 0x4F75 la Y en el mapa
+C 0x4F78 cuanto se mueve
+C 0x4F82 aqui se entra tambien en las puertas
+C 0x4F85 y si llega al borde de arriba se mueve el mapa, no el
+C 0x4F88 la Y en el mapa
+L 0x4F8C mira_casilla Que hay en el mapa en Y = H, X = L... y su rutina
+C 0x4F91 cuanto ha subido el mapa
+C 0x4F95 la fila de casillas
+C 0x4FA1 la fila del mapa donde empieza la pantalla
+C 0x4FA6 y una casilla mas alla, por el centro del robot
+C 0x4FAA el banco del mapa y las fotos del taller
+C 0x4FB3 la clase de cada casilla, de 0 a 5
+C 0x4FBC seis rutinas
+L 0x4FC6 casilla_pared No deja pasar
+C 0x4FC6 quita la direccion de vuelta: calle_anda no llega a apuntar el paso
+L 0x4FC7 casilla_suelo Deja pasar
+L 0x4FC9 puerta_arriba_izquierda Las cuatro casillas del centro del edificio
+C 0x4FC9 dos filas mas arriba y dos columnas antes esta el numero de la puerta
+L 0x4FCE puerta_arriba_derecha
+L 0x4FD3 puerta_abajo_izquierda
+L 0x4FD8 puerta_abajo_derecha
+L 0x4FDB entra_en_la_puerta
+C 0x4FDD en el mapa, 0xC0 + el numero de puerta
+C 0x4FDF sera tambien el sitio donde se vuelve a empezar
+C 0x4FE6 las puertas ya visitadas
+C 0x4FEB apuntada
+C 0x4FED si ya se habia entrado, es suelo como otro cualquiera
+L 0x4FF3 abre_la_puerta
+C 0x4FF6 la ficha de esta puerta
+C 0x4FF9 la puerta
+C 0x5000 y la rutina: garaje, combate o el jefe
+L 0x5049 puerta_garaje
+L 0x504F puerta_combate
+C 0x504F colores, fondo y enemigos, de la ficha
+C 0x5052 si es el ultimo combate
+C 0x505A como ha acabado el combate
+C 0x505D 0, ha ganado
+L 0x5064 puerta_jefe La 31, el edificio grande de arriba
+C 0x5064 la ficha de la puerta
+C 0x5067 los enemigos van detras de siete bytes
+C 0x506B el enemigo que toca, en la lista
+C 0x506E el fondo del jefe
+C 0x5071 el dibujo del fondo
+C 0x5074 y sus colores
+C 0x5077 los colores del fondo
+C 0x507A si es el ultimo combate
+C 0x507D el combate final
+C 0x5082 como ha acabado el combate
+C 0x5086 ha ganado: el final
+L 0x508C combate_de_la_ficha
+C 0x508C la ficha de la puerta
+C 0x5096 que colores
+C 0x509B el numero de los colores, por 16
+C 0x50AB empiezan en 0xBAE0
+C 0x50AF los colores del fondo
+C 0x50B2 que fondo
+C 0x50B7 el numero del fondo, por 1.024
+C 0x50BF el dibujo del fondo
+C 0x50C2 y detras, los enemigos
+C 0x50C7 el enemigo que toca, en la lista
+L 0x50CC calle_borde
+C 0x50CD por arriba, a 64 puntos
+C 0x50D2 por abajo, a 176
+C 0x50D5 en el borde la Y no cambia
+L 0x50DA calle_mueve_mapa
+C 0x50DB la ficha de la puerta
+C 0x50DF hasta donde se puede subir desde esta puerta
+C 0x50E1 cuanto ha subido el mapa
+C 0x50E6 una linea hacia arriba; hacia abajo no se mueve nunca
+C 0x50E7 cuanto ha subido el mapa
+C 0x50EA la Y en el mapa
+L 0x50EF calle_registros
+C 0x50EF cuanto ha subido el mapa
+C 0x50F6 a R#23, la linea por la que se empieza a pintar
+L 0x50FB calle_sprite
+C 0x50FB la Y en el mapa
+C 0x50FE cuanto ha subido el mapa
+C 0x5105 0xD8 en la Y esconderia todos los sprites: se cambia por la linea de antes
+L 0x510A calle_sprite_2
+C 0x510B la lista de sprites
+C 0x510E el dibujo del que anda
+C 0x5111 su dibujo
+C 0x5114 amarillo... los dos colores del robot
+C 0x5117 sus colores
+C 0x511A cuantos grupos de sprites
+C 0x511D un solo grupo
+B 0x551C EL COMBATE. 24 fichas de 32 bytes desde 0xE000; el tipo es el primer byte, y su bit 5 dice si ya esta preparada
+L 0x551C combate
+L 0x551F combate_cuadro
+C 0x5522 los sprites, a la lista
+C 0x5525 cada ficha hace lo suyo
+C 0x5528 las barras
+C 0x552B y mira si alguien ha caido
+L 0x5531 mueve_todo
+C 0x5531 el tipo del robot del jugador
+C 0x5535 24 fichas
+L 0x5537 mueve_una
+C 0x5538 el tipo; bit 5, ya preparado
+C 0x553B tipo 0: libre
+C 0x5541 64 rutinas
+C 0x5545 la direccion de la rutina
+C 0x5549 la vuelta, porque se salta con jp
+C 0x554D y a ella
+L 0x554E mueve_la_siguiente
+C 0x5551 32 bytes por ficha
+C 0x5554 hasta la ultima
+L 0x55D7 objeto_nada Un tipo que no hace nada
+L 0x55D8 combate_reglas Pausa, bombas, premios y el final del combate
+C 0x55D8 la pausa
+C 0x55DB cada cierto tiempo, una bomba
+C 0x55DE y cada 512 cuadros, un premio
+C 0x55E1 el robot del jugador
+C 0x55E6 no queda ni su ficha: ha perdido
+C 0x55E9 la del contrario
+C 0x55F0 3: acaba de caer
+L 0x55F6 cae_el_contrario
+C 0x55F6 0xFF, un jugador; 0, dos
+C 0x55FC los robots que quedan en este edificio: la bola y el gusano no cuentan
+C 0x5600 sale el siguiente
+L 0x5603 fin_del_combate A = 0, gana el jugador 1
+C 0x5603 como ha acabado el combate
+C 0x5606 si queda un premio en pantalla, espera a que se coja o se vaya
+C 0x560C y si queda una explosion, tambien
+C 0x5611 aun hay algo: otro cuadro
+C 0x5612 la experiencia ganada se queda para el siguiente
+C 0x5615 la experiencia del jugador 1
+C 0x5618 la experiencia del contrario
+C 0x561B la experiencia del robot 2
+C 0x561E no la lee nadie
+C 0x5623 quita la vuelta a combate_cuadro
+L 0x5627 combate_prepara
+C 0x5627 el tipo del robot del jugador
+C 0x562A los avisos del jugador
+C 0x562D las 24 fichas a cero
+C 0x5634 cuadros hasta la bomba
+C 0x5637 lo que tarda la bomba
+C 0x5641 no la lee nadie
+C 0x564C el primer premio, a los 512 cuadros
+C 0x564F el tipo del robot del jugador
+C 0x5652 tipo 4: el jugador 1
+C 0x5654 0xFF, un jugador; 0, dos
+C 0x5657 con dos jugadores, el otro es de verdad
+C 0x565A el tipo del contrario
+C 0x565D tipo 7: el robot que lleva la maquina
+C 0x565F los doce objetos
+C 0x5662 tipo 0x1C: los ladrillos que suben y bajan
+C 0x5664 el enemigo que toca, en la lista
+C 0x5668 cuantos robots hay, en la ficha de la puerta
+C 0x566D los robots que quedan
+C 0x5673 el montaje del primero
+C 0x5676 el montaje del robot 2
+C 0x5679 y su experiencia
+C 0x567C la experiencia del robot 2
+L 0x5681 combate_de_dos
+C 0x5681 si se juega por la red
+C 0x5685 tipo 6: el jugador 2
+C 0x5689 por la red, el 7: lo lleva la maquina
+L 0x568B combate_de_dos_2
+C 0x568B el tipo del contrario
+L 0x568E combate_musica
+C 0x568E si es el ultimo combate
+C 0x5692 la de siempre
+C 0x5696 la del ultimo combate
+L 0x5698 combate_musica_2
+C 0x569B el azar sale del registro R
+L 0x569F combate_pantalla
+C 0x56A5 arriba, GIRLY BLOCK en cuatro filas
+C 0x56AD el dibujo del fondo
+C 0x56B1 el fondo, dieciseis filas
+C 0x56BD si es el ultimo combate
+C 0x56C1 en el ultimo combate, el jefe dibujado sobre el fondo
+C 0x56CA 0xFF, un jugador; 0, dos
+C 0x56D0 el banco de las paletas y las letras
+C 0x56D5 los dos colores del contrario
+L 0x56DF combate_colores_del_enemigo
+C 0x56DF el banco de las paletas y las letras
+C 0x56E4 el enemigo que toca, en la lista
+C 0x56EE cuatro bytes por color
+L 0x56FD combate_paleta
+C 0x56FF los ocho primeros colores: los del jugador y las letras
+C 0x5702 la paleta buena
+C 0x570C en medio, los del contrario
+C 0x5710 los otros dos
+C 0x5714 los colores del fondo
+C 0x5717 y los otros ocho, los del fondo
+C 0x571F la paleta buena
+L 0x5728 pone_letreros_del_marcador PLAYER 1, PLAYER 2 o ENEMY; LIFE, FUEL y LEVEL
+C 0x5731 0xFF, un jugador; 0, dos
+L 0x573A pone_letreros_del_marcador_2
+L 0x5743 pone_marcador Solo repinta la barra que ha cambiado
+C 0x5743 lo que hay pintado en las barras
+C 0x5747 la vida del jugador
+C 0x574A la vida, contra la que habia pintada
+C 0x574D lo que hay pintado
+C 0x5758 el combustible del jugador
+C 0x575B el combustible
+C 0x575E lo que hay pintado
+C 0x5769 la vida del contrario
+C 0x576C la vida del contrario
+C 0x576F lo que hay pintado
+C 0x577A el combustible del contrario
+C 0x577D su combustible
+C 0x5780 lo que hay pintado
+C 0x578D la experiencia del jugador
+C 0x5790 y los dos niveles
+C 0x5793 lo que hay pintado
+C 0x579B la experiencia del contrario
+C 0x579E lo que hay pintado
+C 0x57A1 lo que hay pintado
+L 0x57A8 pone_barra_del_marcador
+C 0x57A9 un punto por cada ocho
+L 0x57B5 pone_cuadros_de_nivel
+C 0x57BA sin nada de experiencia, ninguno
+C 0x57BD los tres bits de arriba: el nivel, de 0 a 7
+C 0x57C2 y uno mas
+L 0x57C5 pone_cuadros_de_nivel_2
+C 0x57C5 guarda el sitio
+C 0x57C7 tres puntos de ancho
+C 0x57CB rojo
+C 0x57D3 dos columnas mas alla
+C 0x57DA hasta los ocho
+C 0x57DD ya estan todos
+L 0x57DF pone_cuadros_vacios
+C 0x57E0 lo que falta
+C 0x57E3 cada cuadro, tres puntos
+C 0x57E5 del color del fondo
+C 0x57ED y dos columnas mas alla
+L 0x57F3 cuenta_para_bomba
+C 0x57F3 cuadros hasta la bomba
+C 0x57F6 baja uno por cuadro
+C 0x57F7 cuadros hasta la bomba
+C 0x57FB 0xFF, no caen bombas
+C 0x57FE 0xFF: ya no caen mas
+C 0x5802 cada una tarda dos cuadros menos que la de antes
+C 0x5804 hasta 64
+L 0x5809 suelta_bomba
+C 0x580A cuadros hasta la bomba
+C 0x580E un hueco libre entre los doce objetos
+C 0x5812 tipo 0x10
+L 0x5815 cuenta_para_premio
+C 0x5815 cuadros hasta el premio
+C 0x5819 cuadros hasta el premio
+C 0x581F otra vez 512 cuadros
+C 0x5822 cuadros hasta el premio
+C 0x582A tipo 0x12
+L 0x582D pausa STOP
+C 0x582D la fila 7 del teclado
+C 0x5830 el bit 4 de la fila 7 del teclado
+C 0x5833 recien pulsada
+C 0x5836 calla el sonido
+L 0x5839 pausa_espera
+C 0x583C la fila 7 del teclado
+C 0x5847 y otra vez STOP para seguir
+L 0x584B busca_tiro_mio No la llama nadie
+C 0x584B los tiros del jugador
+L 0x5851 busca_tiro_suyo Una ficha del tipo A entre los cuatro tiros del contrario
+C 0x5851 los cuatro tiros del contrario
+L 0x5854 busca_entre_cuatro
+L 0x5859 busca_entre_cuatro_2
+C 0x5859 es el tipo que se busca
+C 0x585D cuatro
+C 0x585F no hay ninguno
+L 0x5861 busca_entre_cuatro_3
+L 0x5865 busca_objeto Una ficha del tipo A entre los doce objetos: HL e IY; acarreo si no la hay
+C 0x5865 los doce objetos
+C 0x586B doce fichas desde 0xE180
+L 0x586D busca_objeto_2
+C 0x586D es el tipo que se busca
+C 0x5871 doce
+C 0x5873 no hay ninguno
+L 0x5875 busca_objeto_3
+L 0x5879 borra_ficha
+C 0x5879 el tipo; bit 5, ya preparado
+L 0x587E avanza Suma la velocidad a la posicion; acarreo si se sale. HL y DE, el rectangulo que ocupa
+C 0x587E la Y, la fraccion
+C 0x5881 la Y
+C 0x5884 la velocidad en Y, la fraccion
+C 0x5887 la velocidad en Y
+C 0x588A la Y, con su fraccion
+C 0x588B la Y, la fraccion
+C 0x588E la Y
+C 0x5891 la X, la fraccion
+C 0x5894 la X
+C 0x5897 la velocidad en X, la fraccion
+C 0x589A la velocidad en X
+C 0x589D la X
+C 0x589E la X, la fraccion
+C 0x58A1 la X
+C 0x58A4 todavia no toca el suelo
+C 0x58A8 ni una pared
+C 0x58AF la X se ha pasado de 255
+C 0x58B1 que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+L 0x58B5 avanza_suelo
+C 0x58B6 por encima de la pantalla
+C 0x58BB el suelo esta en la linea 152
+C 0x58BF que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+L 0x58C3 avanza_mira
+C 0x58C3 que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+C 0x58C7 que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+C 0x58CA cualquiera de los dos
+L 0x58CF rectangulo L y H, arriba y abajo; E y D, izquierda y derecha; acarreo si se sale por el lado
+C 0x58CF la Y
+C 0x58D3 el alto
+C 0x58D7 la X
+C 0x58DB el ancho
+L 0x58E0 da_al_contrario Acarreo si el rectangulo toca al segundo robot
+C 0x58E0 el tipo del contrario
+L 0x58E7 da_al_jugador Acarreo si el rectangulo toca al primero
+C 0x58E7 el tipo del robot del jugador
+L 0x58EB da_a_un_robot
+C 0x58EB el tipo; bit 5, ya preparado, del otro
+C 0x58EF si aun no esta preparado, no
+C 0x58F2 si esta cayendo, tampoco
+L 0x58FE da_a_un_tiro_suyo No la llama nadie
+C 0x58FE los cuatro tiros del contrario
+L 0x5905 da_a_un_tiro_mio
+C 0x5905 los cuatro tiros del jugador
+L 0x5909 da_a_un_tiro
+L 0x590B da_a_un_tiro_2
+C 0x590B el tipo; bit 5, ya preparado, del otro
+C 0x5913 0x36: ese tiro ya esta estallando
+L 0x591B da_a_un_tiro_3
+C 0x591B el tiro siguiente
+C 0x5922 hasta cuatro
+C 0x5924 ninguno: sin acarreo
+L 0x5926 se_tocan Dos rectangulos; apunta en cada uno por que lado le han dado
+C 0x5928 la Y, del otro
+C 0x592C mira en vertical
+L 0x5932 se_tocan_2
+C 0x5933 el alto, del otro
+L 0x593B se_tocan_3
+C 0x593B la X, del otro
+C 0x593F y en horizontal
+C 0x5943 le han dado por la izquierda...
+C 0x5947 que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+C 0x594B que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado, del otro
+C 0x594F y al otro, por la derecha
+L 0x5954 se_tocan_por_el_otro_lado
+C 0x5955 el ancho, del otro
+C 0x595B que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+C 0x595F que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+C 0x5963 que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado, del otro
+C 0x5967 que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado, del otro
+L 0x596C sube_sprites_de_combate Tiros, explosiones, premios y ladrillos, del banco 7 a la VRAM
+C 0x596C el banco de los sprites
+C 0x5971 las bombas
+C 0x597D las explosiones
+C 0x59C8 los mismos, mirando al otro lado
+L 0x59D1 sube_sprites_mios El cuerpo y las piernas del jugador, y sus espejos
+C 0x59D1 el banco de los sprites
+C 0x59D9 el cuerpo con su arma
+C 0x59E5 las piernas
+C 0x59F1 y los dos, mirando a la izquierda
+C 0x59FA el dibujo de las piernas
+L 0x5A04 sube_sprites_suyos
+C 0x5A04 el banco de los sprites
+C 0x5A0C el dibujo del cuerpo
+C 0x5A18 el dibujo de las piernas
+C 0x5A24 el dibujo del cuerpo
+C 0x5A2D el dibujo de las piernas
+L 0x5A37 donde_esta_el_robot HL, el cuerpo; las piernas, 0x9000 y 384 bytes por juego
+C 0x5A37 el cuerpo, por 1.024...
+C 0x5A3A mas el arma, por 256
+C 0x5A47 el dibujo del cuerpo
+C 0x5A4A las piernas
+C 0x5A5A el dibujo de las piernas
+L 0x5A5E sube_espejo_de_tres
+L 0x5A60 sube_espejo Cada 128 bytes son un robot de 32 puntos de ancho: se cambian de lado las mitades y los bits
+C 0x5A60 cuantos quedan
+C 0x5A63 uno entero
+C 0x5A67 128 bytes por robot
+C 0x5A6E y el siguiente
+L 0x5A72 espejo_mitades
+C 0x5A74 la mitad izquierda...
+C 0x5A75 ...va a la derecha
+C 0x5A7A los dos planos
+C 0x5A7F y la mitad derecha, a la izquierda
+L 0x5A87 espejo_dos_planos
+C 0x5A87 un plano
+C 0x5A8A y el otro, 32 bytes mas alla
+L 0x5A91 espejo_columnas
+C 0x5A91 los 16 bytes de la izquierda...
+C 0x5A94 ...a la derecha
+C 0x5A99 del reves
+C 0x5A9E y los de la derecha...
+C 0x5AA4 ...a la izquierda
+L 0x5AAA espejo_columna 16 bytes, cada uno del reves
+C 0x5AAE para escribir en la VRAM
+C 0x5AB2 una columna de 16 puntos de alto
+L 0x5AB4 espejo_byte
+C 0x5AB4 cuantos quedan
+C 0x5AB5 un byte del dibujo
+C 0x5AB8 el bit que sale por arriba entra por abajo
+C 0x5AD0 el byte del reves, a la VRAM
+C 0x5AD3 el siguiente
+C 0x5AD7 ya se puede
+L 0x5AD9 un_enemigo_menos
+C 0x5AD9 0xFF, un jugador; 0, dos
+C 0x5ADE los robots que quedan
+L 0x5AE2 pone_los_que_quedan
+C 0x5AE8 los robots que quedan
+L 0x5AEE pone_nivel_en_numero La experiencia, sin sus tres bits de arriba
+C 0x5AF0 el del jugador, a la izquierda
+L 0x5AF8 pone_nivel_en_numero_2
+C 0x5AFD la experiencia
+C 0x5B00 de 0 a 31: lo que falta para subir de nivel
+L 0x5B02 pone_numero Dos cifras, con un espacio si sobra la primera
+L 0x5B08 pone_numero_2
+C 0x5B08 una decena mas
+C 0x5B0D las unidades
+C 0x5B0F para luego
+C 0x5B11 las decenas, en letra
+L 0x5B15 pone_numero_3
+L 0x5B18 pone_numero_4
+L 0x5B21 sale_el_siguiente
+C 0x5B21 el enemigo que toca, en la lista
+C 0x5B25 cuatro bytes por enemigo
+C 0x5B28 al siguiente de la lista
+C 0x5B2A el enemigo que toca, en la lista
+C 0x5B2E la clase de enemigo
+C 0x5B31 4: la bola con cuatro torretas
+C 0x5B35 5: el gusano
+C 0x5B39 6: el ultimo jefe
+C 0x5B3D los demas son robots: su montaje
+C 0x5B40 el montaje del robot 2
+C 0x5B43 y su experiencia
+C 0x5B46 la experiencia del robot 2
+C 0x5B49 el banco de las paletas y las letras
+C 0x5B4E el numero de sus colores
+C 0x5B53 sus dos colores
+C 0x5B62 sus colores del contrario
+C 0x5B66 los otros dos
+C 0x5B6A la paleta buena
+C 0x5B6D cambia los colores en el momento
+C 0x5B70 tipo 7
+C 0x5B72 el tipo del contrario
+L 0x5B77 sale_la_bola
+L 0x5B7B sale_el_gusano
+L 0x5B7F sale_el_jefe
+L 0x5B81 sale_algo
+C 0x5B81 el tipo del contrario
+L 0x5B84 salio
+C 0x5B84 como ha acabado el combate
+C 0x5B8C los robots que quedan
+C 0x5B93 con otro robot delante vuelven a caer bombas
+B 0x5BF0 Los robots. El jugador es la ficha 0 (0xE000) y el contrario la 6 (0xE0C0); los dos ocupan dos fichas seguidas
+L 0x5BF0 robot_jugador Tipo 0x24
+C 0x5BF0 el mando 1
+C 0x5BF3 lo que se pulsaba en el cuadro de antes
+C 0x5BF6 lo que se pulsaba
+C 0x5BF9 lo que se pulsa
+C 0x5BFC lo que le hayan hecho desde entonces
+C 0x5BFF agacharse, si va sobre orugas
+C 0x5C02 disparar
+C 0x5C05 parpadea si le acaban de dar
+C 0x5C08 los lados
+C 0x5C0B el salto y el peso
+C 0x5C11 los bordes
+C 0x5C17 los robots se empujan al tocarse
+L 0x5C1E robot_segundo Tipo 0x26, el del mando 2
+C 0x5C1E el mando 2
+L 0x5C24 robot_maquina Tipo 0x27: decide ella lo que se pulsa
+C 0x5C27 recien salido, mientras parpadea en rojo, ni se mueve ni dispara
+C 0x5C30 cuadros que le quedan parpadeando
+C 0x5C34 los avisos
+C 0x5C3A los avisos
+L 0x5C3E robot_segundo_sigue
+C 0x5C3E lo que se pulsa
+C 0x5C41 lo que se pulsaba
+C 0x5C44 lo que se pulsa
+C 0x5C50 el disparo grande, si es de los que lo tienen
+C 0x5C56 quieto mientras lo prepara
+L 0x5C69 orugas_jugador Las orugas no saltan: abajo, el robot se encoge y ocupa la mitad
+C 0x5C69 solo el tipo 0x24
+C 0x5C6E las piernas
+C 0x5C71 2, BELT
+C 0x5C74 lo que se pulsa
+C 0x5C7A encogido no dispara
+C 0x5C7E el alto
+C 0x5C81 ya esta encogido
+C 0x5C84 el cuarto tiro del jugador, o su mitad
+C 0x5C87 0x3E: la otra mitad todavia baja
+C 0x5C8A la Y
+C 0x5C8D medio robot mas abajo
+C 0x5C8F la Y
+C 0x5C92 16 puntos de alto
+C 0x5C96 solo se ven sus dos sprites de arriba...
+C 0x5C9A ...que ahora ensenian las orugas
+C 0x5C9E el de arriba a la derecha
+C 0x5CA2 el tipo del robot del jugador
+C 0x5CA5 el cuarto tiro del jugador, o su mitad
+C 0x5CAB una copia suya, para la mitad que se esconde
+C 0x5CAD el cuarto tiro del jugador, o su mitad
+C 0x5CB1 sin alto ni ancho: nadie la toca
+C 0x5CB5 el ancho
+C 0x5CB9 cuales de sus cuatro sprites se ven
+C 0x5CBD el dibujo de arriba a la izquierda
+C 0x5CC1 el de arriba a la derecha
+C 0x5CC5 empieza 16 puntos por encima
+C 0x5CC9 y baja uno por cuadro
+C 0x5CCD cuadros que le quedan parpadeando
+C 0x5CD1 tipo 0x3E
+L 0x5CD6 orugas_jugador_arriba
+C 0x5CD6 el cuarto tiro del jugador, o su mitad
+C 0x5CDC cuales de sus cuatro sprites se ven
+C 0x5CE3 el alto
+C 0x5CE9 la Y
+C 0x5CEC se estira
+C 0x5CEE la Y
+C 0x5CF1 el alto
+C 0x5CF5 cuales de sus cuatro sprites se ven
+C 0x5CF9 el dibujo de arriba a la izquierda
+C 0x5CFD el de arriba a la derecha
+C 0x5D01 el tipo del robot del jugador
+C 0x5D04 el cuarto tiro del jugador, o su mitad
+C 0x5D0C el cuarto tiro del jugador, o su mitad
+C 0x5D10 el alto
+C 0x5D14 el ancho
+C 0x5D18 cuales de sus cuatro sprites se ven
+C 0x5D1C el dibujo de arriba a la izquierda
+C 0x5D20 el de arriba a la derecha
+C 0x5D24 de 16 puntos por debajo...
+C 0x5D28 ...a su sitio
+C 0x5D2C cuadros que le quedan parpadeando
+C 0x5D30 el tipo; bit 5, ya preparado
+L 0x5D35 orugas_jugador_entero
+C 0x5D35 cuales de sus cuatro sprites se ven
+L 0x5D3A mitad_del_jugador Tipo 0x3E: la mitad del robot que baja o sube
+C 0x5D3A la Y del jugador
+C 0x5D3D una cuenta suya
+C 0x5D40 la Y
+C 0x5D43 la X del jugador
+C 0x5D46 la X
+C 0x5D49 va pegada a el, a una distancia que cambia
+C 0x5D4C otra cuenta suya
+C 0x5D4F una cuenta suya
+C 0x5D52 cuadros que le quedan parpadeando
+C 0x5D55 ha llegado
+L 0x5D59 orugas_contrario Lo mismo, con el segundo robot
+C 0x5D59 el tipo; bit 5, ya preparado
+C 0x5D5E las piernas
+C 0x5D64 lo que se pulsa
+C 0x5D6A lo que se pulsa
+C 0x5D6E el alto
+C 0x5D74 el cuarto tiro del contrario, o su mitad
+C 0x5D7A la Y
+C 0x5D7F la Y
+C 0x5D82 16 puntos de alto
+C 0x5D86 cuales de sus cuatro sprites se ven
+C 0x5D8A las orugas, en su sitio de la VRAM
+C 0x5D8E el de arriba a la derecha
+C 0x5D92 el tipo del contrario
+C 0x5D95 el cuarto tiro del contrario, o su mitad
+C 0x5D9D el cuarto tiro del contrario, o su mitad
+C 0x5DA1 tampoco se puede tocar
+C 0x5DA5 el ancho
+C 0x5DA9 cuales de sus cuatro sprites se ven
+C 0x5DAD los dibujos del segundo robot
+C 0x5DB1 el de arriba a la derecha
+C 0x5DB5 una cuenta suya
+C 0x5DB9 otra cuenta suya
+C 0x5DBD cuadros que le quedan parpadeando
+C 0x5DC1 el tipo; bit 5, ya preparado
+L 0x5DC6 orugas_contrario_arriba
+C 0x5DC6 el cuarto tiro del contrario, o su mitad
+C 0x5DCC cuales de sus cuatro sprites se ven
+C 0x5DD3 el alto
+C 0x5DD9 la Y
+C 0x5DDE la Y
+C 0x5DE1 el alto
+C 0x5DE5 cuales de sus cuatro sprites se ven
+C 0x5DE9 el dibujo de arriba a la izquierda
+C 0x5DED el de arriba a la derecha
+C 0x5DF1 el tipo del contrario
+C 0x5DF4 el cuarto tiro del contrario, o su mitad
+C 0x5DFC el cuarto tiro del contrario, o su mitad
+C 0x5E00 el alto
+C 0x5E04 el ancho
+C 0x5E08 cuales de sus cuatro sprites se ven
+C 0x5E0C el dibujo de arriba a la izquierda
+C 0x5E10 el de arriba a la derecha
+C 0x5E14 una cuenta suya
+C 0x5E18 otra cuenta suya
+C 0x5E1C cuadros que le quedan parpadeando
+C 0x5E20 el tipo; bit 5, ya preparado
+L 0x5E25 orugas_contrario_entero
+C 0x5E25 cuales de sus cuatro sprites se ven
+L 0x5E2A mitad_del_contrario Tipo 0x3F
+C 0x5E2A la Y del contrario
+C 0x5E2D una cuenta suya
+C 0x5E30 la Y
+C 0x5E33 la X del contrario
+C 0x5E36 la X
+C 0x5E39 una cuenta suya
+C 0x5E3C otra cuenta suya
+C 0x5E3F una cuenta suya
+C 0x5E42 cuadros que le quedan parpadeando
+C 0x5E45 ha llegado
+L 0x5E49 golpes Que le ha dado y cuanto le quita
+C 0x5E49 nadie le ha dado
+C 0x5E4E ya esta mirado
+C 0x5E52 el tipo de lo que le ha dado
+C 0x5E55 que le ha dado
+C 0x5E59 un ladrillo: solo lo lleva encima
+C 0x5E5C un premio
+C 0x5E61 otro robot: empuja y no quita vida
+C 0x5E66 el gusano hace las dos cosas
+C 0x5E6B mientras parpadea no le quitan nada
+C 0x5E70 33 cuadros a salvo
+C 0x5E74 los avisos
+C 0x5E78 la vida
+C 0x5E7B sin vida: este golpe era el ultimo
+C 0x5E7E cuanto le quita
+C 0x5E82 la opcion
+C 0x5E85 3, SHIELD
+C 0x5E89 la mitad del golpe
+L 0x5E8B golpe_resta
+C 0x5E8C puede dejarla a cero, y todavia aguanta uno mas
+C 0x5E8D la vida
+C 0x5E90 ya esta cobrado
+C 0x5E95 la vida
+L 0x5E9A robot_cae
+C 0x5E9A el tipo; bit 5, ya preparado
+C 0x5E9D si es el de la maquina se borran sus barras
+C 0x5EA1 el combustible
+C 0x5EA5 la experiencia
+L 0x5EAC robot_cae_sigue
+C 0x5EAC tipo 3: la fila de explosiones
+C 0x5EB3 sus cuatro tiros, detras de su segunda ficha
+C 0x5EBD y borra 128 bytes
+L 0x5EC3 robots_se_tocan
+C 0x5EC3 los avisos, del otro
+C 0x5EC7 el tipo; bit 5, ya preparado
+C 0x5ECA el otro sabra que ha sido un robot
+C 0x5ECD sonido 0x0E: disparo o golpe
+L 0x5ED2 rebota Medio salto hacia el lado contrario
+C 0x5ED5 si caia, sale hacia arriba, y si subia, hacia abajo
+C 0x5EDB dos puntos por cuadro
+L 0x5EDE rebota_vertical
+C 0x5EDE la velocidad en Y, la fraccion
+C 0x5EE1 la velocidad en Y
+C 0x5EE4 los avisos
+C 0x5EE8 los avisos
+C 0x5EEC por que lado le han dado
+L 0x5EF6 rebota_derecha
+C 0x5EF6 la velocidad de andar, la fraccion
+C 0x5EF9 la velocidad de andar de este robot
+C 0x5EFC la opcion
+C 0x5EFF 1, ZENOQ.
+C 0x5F03 sin ella sale el doble de deprisa
+L 0x5F04 rebota_derecha_pon
+C 0x5F04 la velocidad en X, la fraccion
+C 0x5F07 la velocidad en X
+L 0x5F0B rebota_izquierda
+C 0x5F0B la velocidad de andar, la fraccion
+C 0x5F0E la velocidad de andar
+C 0x5F17 la opcion
+L 0x5F1F rebota_izquierda_pon
+C 0x5F1F la velocidad en X, la fraccion
+C 0x5F22 la velocidad en X
+L 0x5F26 coge_premio Un premio: 16 de vida, 16 de combustible y un punto de experiencia
+C 0x5F26 la vida
+C 0x5F2D sin pasar del tope
+L 0x5F32 premio_tope_de_vida
+C 0x5F32 los topes de vida y combustible
+L 0x5F35 premio_combustible
+C 0x5F35 la vida
+C 0x5F38 el combustible
+C 0x5F3F los topes de vida y combustible
+L 0x5F44 premio_tope_de_combustible
+C 0x5F44 los topes de vida y combustible
+L 0x5F47 premio_experiencia
+C 0x5F47 el combustible
+C 0x5F4A la experiencia
+C 0x5F4F no ha pasado de 255
+C 0x5F51 las vidas
+C 0x5F54 si pasa, una vida mas
+C 0x5F55 nueve como mucho
+C 0x5F59 las vidas
+L 0x5F5C premio_experiencia_2
+C 0x5F5C y vuelve al principio del ultimo nivel
+L 0x5F5E premio_nivel
+C 0x5F5E la experiencia
+C 0x5F61 el primer punto suena igual que un nivel nuevo
+C 0x5F66 cada 32 puntos, un nivel
+C 0x5F6B vuelve a sacar la fuerza y los topes
+L 0x5F6E suena_nivel
+C 0x5F6E el tipo; bit 5, ya preparado
+C 0x5F74 sonido 0x0F: nivel nuevo
+L 0x5F7B parpadea_jugador Dos y uno: blanco y azul
+L 0x5F81 parpadea_contrario
+C 0x5F84 si es el ultimo combate
+C 0x5F8B en el ultimo combate, otros colores
+L 0x5F99 parpadea
+C 0x5F99 los avisos
+C 0x5F9D solo si le acaban de dar
+C 0x5F9E el color del primer plano
+C 0x5FA1 el color del segundo plano
+C 0x5FA4 dos cuadros de cada color
+C 0x5FAA rojo
+C 0x5FAE el color del segundo plano
+L 0x5FB2 parpadea_cuenta
+C 0x5FB2 cuadros que le quedan parpadeando
+C 0x5FB6 los avisos
+L 0x5FBB carga_el_disparo Mientras prepara el disparo grande cambia de color y no se mueve
+C 0x5FBE los avisos
+C 0x5FC2 no lo esta preparando
+C 0x5FC3 el color del primer plano
+C 0x5FC6 el color del segundo plano
+C 0x5FC9 otra cuenta suya
+C 0x5FCF el color del primer plano
+C 0x5FD3 el color del segundo plano
+L 0x5FD7 carga_el_disparo_2
+C 0x5FD7 como si no se pulsara nada
+C 0x5FDB otra cuenta suya
+C 0x5FDF los avisos
+L 0x5FE4 salta_y_cae
+C 0x5FE4 esta en el aire
+C 0x5FEA los avisos
+C 0x5FEE en el suelo
+C 0x5FF1 2, BELT: no salta
+C 0x5FF5 arriba
+C 0x5FFB el combustible
+C 0x5FFE cada salto gasta uno de combustible
+C 0x6000 el combustible
+C 0x6003 sin combustible no hay salto
+C 0x6005 la velocidad de salto de este robot
+C 0x6008 la velocidad del salto
+C 0x600B la velocidad en Y, la fraccion
+C 0x600E la velocidad en Y
+C 0x6011 el sonido del salto
+L 0x6018 salto_sin_combustible
+C 0x6018 el combustible
+L 0x601C quieto_en_el_suelo
+C 0x601C la velocidad en Y, la fraccion
+C 0x6020 la velocidad en Y
+L 0x6024 pesa Cuanto acelera hacia abajo en cada cuadro
+C 0x6024 la velocidad en Y, la fraccion
+C 0x6027 la velocidad en Y
+C 0x602A un cuarto de punto, con dos o cuatro piernas
+C 0x602D las piernas
+C 0x6034 un punto, con orugas
+C 0x603B y 16 veces menos, HOVER: planea
+L 0x603E pesa_2
+C 0x603E lo que se pulsa
+C 0x6044 con arriba pulsado, la mitad: el salto llega mas alto
+L 0x6048 pesa_3
+C 0x6048 lo que se pulsa
+C 0x604E con abajo, el doble
+L 0x604F pesa_4
+C 0x6050 la velocidad en Y, la fraccion
+C 0x6053 la velocidad en Y
+L 0x6057 anda
+C 0x6057 en el aire no se frena, pero solo se gira una vez
+C 0x605D los avisos
+L 0x6062 anda_2
+C 0x6062 la vuelta: la rutina que suma el empuje del ladrillo
+C 0x6066 la velocidad en X, la fraccion
+C 0x6069 la velocidad en X
+C 0x606C lo que se pulsa
+C 0x6070 izquierda o derecha, y no las dos
+L 0x607F anda_y_suma Lo que se mueve el ladrillo en el que esta subido
+C 0x607F lo que se mueve el ladrillo, la fraccion
+C 0x6082 lo que se mueve el ladrillo
+C 0x6086 la velocidad en X, la fraccion
+C 0x6089 la velocidad en X
+C 0x608C lo que se mueve el ladrillo, la fraccion
+C 0x6090 lo que se mueve el ladrillo
+L 0x6095 anda_nada
+L 0x6099 anda_izquierda
+C 0x6099 los avisos
+C 0x609D mira a la izquierda
+C 0x60A1 la velocidad de andar, la fraccion
+C 0x60A4 la velocidad de andar
+C 0x60AB la velocidad, cambiada de signo
+L 0x60AE anda_derecha
+C 0x60AE los avisos
+C 0x60B2 los avisos
+C 0x60B6 la velocidad de andar, la fraccion
+C 0x60B9 la velocidad de andar
+L 0x60BD dispara_jugador
+C 0x60BD el boton A
+C 0x60C2 y que no viniera pulsado: hay que soltarlo para cada tiro
+C 0x60C7 un hueco para el tiro
+C 0x60CB tipo 8 a 11, segun el arma
+C 0x60D0 el tipo; bit 5, ya preparado, del otro
+L 0x60D6 dispara_contrario
+C 0x60D6 el enemigo que toca, en la lista
+C 0x60DA los de la clase 2 solo usan el disparo grande
+C 0x60DD lo que se pulsa
+C 0x60E2 lo que se pulsaba
+C 0x60EB tipo 12 a 15
+C 0x60F0 el tipo; bit 5, ya preparado, del otro
+L 0x60F3 sale_el_tiro
+C 0x60F3 desde donde esta el robot
+C 0x60F6 la Y, del otro
+C 0x60F9 la X
+C 0x60FE la X, del otro
+C 0x6101 lo que se pulsa
+C 0x6104 lo que se pulsa, arriba: 0x10 y 0x20, arriba y abajo
+C 0x6108 y hacia donde mira
+C 0x610B los avisos, del otro
+C 0x610E la experiencia
+C 0x6111 la experiencia entre 64: de 0 a 3 mas de fuerza
+C 0x611D cuanto quita, del otro
+L 0x6121 hueco_para_tiro_mio
+C 0x6121 los cuatro tiros del jugador
+L 0x6127 hueco_para_tiro_suyo
+C 0x6127 los cuatro tiros del contrario
+L 0x612A hueco_para_tiro Cuantos tiros puede tener a la vez; acarreo si estan todos
+C 0x612D el combustible
+C 0x6130 cada disparo gasta uno, aunque no salga
+C 0x6132 el combustible
+C 0x6137 sin combustible, como en el nivel mas bajo
+C 0x6138 el combustible
+L 0x613D hueco_para_tiro_2
+C 0x613D la experiencia
+L 0x6140 hueco_cuantos
+C 0x6142 los dos bits de arriba de la experiencia: de 1 a 4 tiros
+L 0x6146 hueco_cuantos_2
+C 0x6146 el truco para mirar si es cero sin tocar A
+C 0x6148 libre
+C 0x614A el siguiente
+C 0x614D no queda ninguno
+L 0x614F hueco_cuantos_3
+L 0x6153 disparo_grande Las clases 2 y 3
+C 0x6153 0xFF, un jugador; 0, dos
+C 0x6157 con dos jugadores no hay
+C 0x6158 el enemigo que toca, en la lista
+C 0x615C clase 1: robot normal
+C 0x615F cuadros hasta el disparo grande
+C 0x6163 uno de sus cuatro huecos
+C 0x6167 cada cuanto lo dispara
+C 0x616A cuadros hasta el disparo grande
+C 0x616D 64 cuadros de carga
+C 0x6171 los avisos
+C 0x6175 tipo 0x14
+B 0x617C Como piensa la maquina: cada 16 cuadros mira distancias, vida, combustible y experiencia, y saca de dos tablas lo que pulsaria
+L 0x617C piensa
+C 0x617C va a por el jugador
+C 0x6180 lo que se pulsa
+C 0x6183 una cuenta suya
+C 0x6186 hasta entonces, lo mismo de antes
+C 0x6187 una cuenta suya
+C 0x618D pero si hay un premio en pantalla va a por el
+C 0x6190 donde queda y a que distancia
+C 0x6193 los dos bits altos de la distancia en X
+C 0x6199 y los de la Y
+C 0x61A0 un bit al azar
+C 0x61A6 la vida
+C 0x61A9 quien tiene mas vida
+C 0x61AE el combustible
+C 0x61B1 mas combustible
+C 0x61B6 la experiencia
+C 0x61B9 y mas experiencia
+C 0x61C0 256 situaciones
+C 0x61C5 para la otra tabla, solo las distancias...
+C 0x61CD ...si esta en el aire
+L 0x61D5 piensa_su_aire
+C 0x61D5 y si lo esta el otro
+L 0x61DD piensa_piernas
+C 0x61DD 64 situaciones para cada clase de piernas
+C 0x61F1 las dos cambian lo que se pulsa...
+C 0x61F2 ...a partir de hacia donde esta el otro
+C 0x61F5 si no iba a saltar, ya esta
+C 0x61FB de cada cuatro saltos quita tres
+L 0x6202 piensa_boton
+C 0x6202 lo que se pulsa
+C 0x6207 el boton hay que soltarlo entre tiro y tiro
+L 0x620A donde_esta D, hacia donde (como en el mando); L y H, las distancias en Y y en X
+C 0x620C la Y
+C 0x620F la Y, del otro
+C 0x6216 menos de 32 puntos no cuentan
+L 0x621E donde_esta_abajo
+L 0x6224 donde_esta_y
+L 0x6226 donde_esta_x
+C 0x6227 la X
+C 0x622A la X, del otro
+C 0x6231 y en X, menos de 16
+L 0x6239 donde_esta_derecha
+L 0x623F donde_esta_x_signo
+L 0x6241 donde_esta_fin
+L 0x6443 nace_jugador Tipo 4
+C 0x6443 X 32, Y 32: cae desde arriba
+C 0x6449 y sus dibujos
+L 0x644C nace_segundo Tipo 6
+L 0x6455 nace_maquina Tipo 7
+C 0x645B 128 cuadros en rojo, sin moverse
+C 0x645F los avisos
+C 0x6463 los avisos
+C 0x6467 el enemigo que toca, en la lista
+C 0x646A la clase, el primer byte de su ficha
+C 0x646C la clase de enemigo
+C 0x6474 los de disparo grande van a la mitad
+C 0x6478 la velocidad de andar, la fraccion
+C 0x647C y cuanta mas experiencia, menos esperan entre un disparo y otro
+C 0x647D la experiencia
+C 0x6486 cada cuanto lo dispara
+C 0x6489 cuadros hasta el disparo grande
+L 0x648F pon_jugador
+C 0x648F los avisos
+C 0x6493 la Y
+C 0x6496 la X
+C 0x6499 mira a la derecha
+C 0x649D cuatro sprites de dos colores
+C 0x64A1 el de arriba a la derecha
+C 0x64A5 el de abajo a la izquierda
+C 0x64A9 el de abajo a la derecha
+C 0x64AD colores 1 y 2
+C 0x64B1 el color del segundo plano
+C 0x64B5 la experiencia y el montaje, de su ficha
+L 0x64BC pon_contrario
+C 0x64BC los avisos
+C 0x64C0 la Y
+C 0x64C3 la X
+C 0x64C6 los avisos
+C 0x64CA el dibujo de arriba a la izquierda
+C 0x64CE el de arriba a la derecha
+C 0x64D2 el de abajo a la izquierda
+C 0x64D6 el de abajo a la derecha
+C 0x64DA colores 1 y 4
+C 0x64DE el color del segundo plano
+C 0x64E2 la ficha del robot 2
+L 0x64E6 pon_robot
+C 0x64E6 32 de alto
+C 0x64EA y 24 de ancho
+C 0x64EE cuales de sus cuatro sprites se ven
+C 0x64F2 cuadros hasta el dibujo siguiente
+C 0x64F6 el dibujo del cuerpo que tiene puesto
+C 0x64FA el de las piernas
+C 0x64FE la experiencia guardada
+C 0x6501 la experiencia
+C 0x6504 el montaje guardado
+C 0x6508 los dos bits de arriba: la opcion
+C 0x650E la opcion
+C 0x6512 el arma
+C 0x6518 el arma
+C 0x651C el cuerpo
+C 0x6522 el cuerpo
+C 0x6526 y las piernas
+C 0x652C las piernas
+C 0x652F una cuenta suya
+C 0x6536 los topes de vida y combustible
+C 0x6539 lleno de vida
+C 0x653C y de combustible
+C 0x653F el tipo; bit 5, ya preparado
+L 0x6544 saca_numeros Vida, salto y velocidad: de las piernas, la opcion y el nivel. El cuerpo no cuenta
+C 0x6544 la experiencia
+C 0x6547 el nivel, por 32
+C 0x654C cien de vida
+C 0x6551 y 16 mas por nivel
+C 0x6554 la opcion
+C 0x6557 0, ERG-T
+C 0x655C veinte mas
+L 0x655F saca_salto
+C 0x655F los topes de vida y combustible
+C 0x6562 las piernas
+C 0x6565 tres bytes por juego de piernas: velocidad, salto y lo que aguantan
+C 0x6572 el salto de esas piernas
+C 0x6577 el salto, por cuatro
+C 0x657C y 8 mas por nivel
+C 0x6585 la opcion
+C 0x6588 2, BOOST
+C 0x658C un punto mas por cuadro
+L 0x658F saca_velocidad
+C 0x658F hacia arriba es restar
+C 0x6592 la velocidad del salto, la fraccion
+C 0x6595 la velocidad del salto
+C 0x6598 la velocidad de esas piernas
+C 0x65A1 la velocidad, por uno y medio
+C 0x65A5 mas 32 por nivel
+C 0x65A6 la velocidad de andar, la fraccion
+C 0x65A9 la velocidad de andar
+C 0x65AC se escribe y no se lee
+C 0x65B0 y la cifra del marcador
+L 0x65B3 robot_en_los_bordes
+C 0x65B3 ya puede volver a girar en el aire
+C 0x65B7 que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+C 0x65BE que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+L 0x65C6 robot_suelo
+C 0x65C8 subiendo: ha dado en el techo, y rebota
+C 0x65CE la velocidad en Y, la fraccion
+C 0x65D1 la velocidad en Y
+C 0x65DA la velocidad en Y, la fraccion
+C 0x65DD la velocidad en Y
+L 0x65E3 robot_pisa
+C 0x65E3 lo deja justo encima de la linea 152
+C 0x65E5 el alto
+C 0x65E8 la Y, la fraccion
+C 0x65EC la Y
+C 0x65EF en el suelo
+L 0x65F6 robot_pared
+C 0x65FA salia por la izquierda
+C 0x6600 por la derecha: el borde menos los 24 que mide
+L 0x6602 robot_pared_pon
+C 0x6602 la X, la fraccion
+C 0x6605 la X
+C 0x6608 la velocidad en X, la fraccion
+C 0x660B la velocidad en X
+C 0x6614 y rebota
+C 0x6617 la velocidad en X
+C 0x661B la X
+L 0x6623 figura_jugador Que dibujo del cuerpo y de las piernas toca
+L 0x662C figura_contrario
+L 0x6632 figura
+L 0x6639 figura_cuerpo
+C 0x663B los avisos
+C 0x6641 mirando a la izquierda, seis mas alla
+L 0x6643 figura_salto
+C 0x6643 lo que se pulsa
+C 0x6649 con arriba pulsado, el otro dibujo del cuerpo
+L 0x664A figura_copia_cuerpo
+C 0x664A ya es el que hay
+C 0x664F el dibujo del cuerpo que tiene puesto
+L 0x6657 figura_cuerpo_fin
+L 0x6659 figura_piernas
+C 0x6659 cuadros hasta el dibujo siguiente
+C 0x665C ocho cuadros por paso
+C 0x6662 0, 1, 2 y otra vez 1
+L 0x6668 figura_lado
+C 0x6669 los avisos
+L 0x6671 figura_copia_piernas
+C 0x6671 el de las piernas
+C 0x6676 el de las piernas
+L 0x667E figura_paso
+C 0x667E las piernas
+C 0x6681 HOVER no mueve las piernas
+C 0x6684 los avisos
+C 0x668A que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+C 0x6690 en el aire, parado
+L 0x6695 figura_cuenta
+C 0x6695 la velocidad en X, la fraccion
+C 0x6698 quieto
+C 0x669C cuadros hasta el dibujo siguiente
+C 0x66A0 cuatro pasos de ocho cuadros
+L 0x66A5 copia_figura Copia dentro de la VRAM 128 bytes: el dibujo L al sitio A
+C 0x66A7 los dibujos, desde la linea 0x140
+C 0x66AB la Y de origen
+C 0x66B1 la orden del VDP
+C 0x66B4 la X de destino
+C 0x66B8 los que se ven, desde la 0x160
+C 0x66BC la Y de destino
+C 0x66BF 256 x 1 puntos, de golpe
+C 0x66C2 el ancho
+B 0x66D4 El disparo grande, los ladrillos y los tiros
+L 0x66D4 rayo Tipo 0x34
+C 0x66D7 todavia cargando
+C 0x66DE cuando acaba la cuenta, suena
+C 0x66E1 sonido 0x0D: el rayo
+C 0x66E6 una cuenta suya
+C 0x66E9 cada ocho cuadros cambia de dibujo
+C 0x66ED el dibujo de arriba a la izquierda
+C 0x66F2 el dibujo de arriba a la izquierda
+C 0x66F5 el de arriba a la derecha
+L 0x66F8 rayo_pegado Va con el robot
+C 0x66F8 saldra a ocho puntos por cuadro
+C 0x66FB los avisos del contrario
+L 0x6705 rayo_pegado_pon
+C 0x6705 la velocidad en X, la fraccion
+C 0x6708 la velocidad en X
+C 0x670B la Y del contrario
+C 0x670E la Y
+C 0x6711 la X del contrario
+C 0x6714 la X
+C 0x671B cuales de sus cuatro sprites se ven
+C 0x671F el de abajo a la izquierda
+C 0x6723 el de abajo a la derecha
+L 0x6728 rayo_derecha
+C 0x6728 cuales de sus cuatro sprites se ven
+C 0x672C el de abajo a la izquierda
+C 0x6730 el de abajo a la derecha
+L 0x6735 rayo_sale
+C 0x6735 cuales de sus cuatro sprites se ven
+C 0x6739 el de abajo a la izquierda
+C 0x673C el de abajo a la derecha
+C 0x673F el dibujo de arriba a la izquierda
+C 0x6742 el de arriba a la derecha
+C 0x6748 se ha ido
+C 0x674B solo mira al jugador
+L 0x6752 rayo_da
+C 0x6752 los avisos, del otro
+C 0x6756 su fuerza: 100
+C 0x6759 cuanto le quita, del otro
+C 0x675C el tipo; bit 5, ya preparado
+C 0x675F que le ha dado, del otro
+L 0x6762 estalla Se borra dejando una explosion grande
+C 0x6762 un hueco
+C 0x676A tipo 0x17
+C 0x676E y su ficha espera 128 cuadros
+C 0x6772 el tipo; bit 5, ya preparado
+L 0x6777 rayo_colores Los dos colores, saltando
+C 0x6777 el color del primer plano
+C 0x677C el color del primer plano
+C 0x677F el color del segundo plano
+C 0x6784 el color del segundo plano
+L 0x6788 nace_rayo Tipo 0x14
+C 0x678E 100 de fuerza
+L 0x67B3 ladrillo Tipo 0x3C: sube al robot que lo pisa
+C 0x67B9 el contrario
+C 0x67BF y el jugador
+L 0x67C6 ladrillo_vuelve En los lados da la vuelta
+C 0x67C6 la velocidad en X, la fraccion
+C 0x67C9 la velocidad en X
+C 0x67D2 la velocidad en X, la fraccion
+C 0x67D5 la velocidad en X
+C 0x67D8 la X, la fraccion
+C 0x67DB la X
+C 0x67DF la X, la fraccion
+C 0x67E2 la X
+L 0x67E6 ladrillo_lleva
+C 0x67E6 la velocidad en Y, del otro
+C 0x67EA solo si viene cayendo
+C 0x67EB la Y, del otro
+C 0x67EE y con los pies a la altura del ladrillo
+C 0x67F3 la Y
+C 0x67F6 lo pone encima
+C 0x67F8 la Y, del otro
+C 0x67FB la velocidad en Y, la fraccion, del otro
+C 0x67FF la velocidad en Y, del otro
+C 0x6803 la velocidad en X, la fraccion
+C 0x6806 y le presta su velocidad
+C 0x6809 lo que se mueve el ladrillo, la fraccion, del otro
+C 0x680C lo que se mueve el ladrillo, del otro
+C 0x680F 0x3C: no es un golpe
+C 0x6813 como si fuera suelo
+C 0x6817 los avisos, del otro
+C 0x681B los avisos, del otro
+L 0x6821 nace_ladrillos Tipo 0x1C
+C 0x6821 el enemigo que toca, en la lista
+C 0x6828 0, no hay ninguno; 0x10 y 0x20 en la ficha de la puerta
+C 0x6837 una o dos fichas ya hechas
+L 0x687A bomba_mia Tipo 0x28, BOMBER: cae
+L 0x6880 bala_mia Tipo 0x29, LAUNCH: recta
+L 0x6886 giro_mio Tipo 0x2A, SPIN: da vueltas y atraviesa
+L 0x688C onda_mia Tipo 0x2B, WAVE: sube y baja
+L 0x6892 bomba_suya Tipo 0x2C
+L 0x6898 bala_suya Tipo 0x2D
+L 0x689E giro_suyo Tipo 0x2E
+L 0x68A4 onda_suya Tipo 0x2F
+L 0x68AA cae_un_poco
+C 0x68AA la velocidad en Y, la fraccion
+C 0x68AD la velocidad en Y
+C 0x68B4 la velocidad en Y, la fraccion
+C 0x68B7 la velocidad en Y
+L 0x68BB sigue_recto
+L 0x68BC da_vueltas
+C 0x68BF el coseno, el doble, mas lo que avanza
+C 0x68C1 la velocidad del centro en X, la fraccion
+C 0x68C4 la velocidad del centro en X
+C 0x68C8 la velocidad en X, la fraccion
+C 0x68CB la velocidad en X
+L 0x68CF sube_y_baja
+C 0x68CF el angulo
+C 0x68D2 el angulo
+C 0x68D5 el angulo
+C 0x68DA dieciseis posiciones
+C 0x68E0 por que angulo va
+C 0x68E3 seno y coseno
+C 0x68E7 la velocidad del centro, la fraccion
+C 0x68EA la velocidad del centro
+C 0x68ED mas la velocidad con la que salio
+C 0x68EE la velocidad en Y, la fraccion
+C 0x68F1 la velocidad en Y
+L 0x68F5 tiro_mio_choca Con el contrario; al dar, se acaba
+C 0x68F8 fuera de la pantalla
+L 0x6902 tiro_mio_atraviesa Le da y sigue
+C 0x6909 al llegar al suelo desaparece
+L 0x6915 tiro_suyo_choca
+L 0x6922 tiro_suyo_atraviesa
+C 0x6925 fuera de la pantalla
+C 0x6928 la altura
+C 0x692E mira si toca al jugador
+L 0x6935 tiro_da
+C 0x6935 los avisos, del otro
+C 0x6939 cuanto quita
+C 0x693C cuanto le quita, del otro
+C 0x693F el tipo; bit 5, ya preparado
+C 0x6942 y que ha sido
+C 0x6945 el tiro se vuelve una explosion pequenia
+C 0x6949 no vuelve a la rutina del tiro
+L 0x694B tiro_da_y_sigue
+C 0x694B los avisos, del otro
+C 0x694F cuanto quita
+C 0x6952 cuanto le quita, del otro
+C 0x6955 el tipo; bit 5, ya preparado
+C 0x6958 que le ha dado, del otro
+C 0x695B la explosion va siempre en la sexta ficha de objetos
+C 0x6960 si ya hay algo, ninguna
+C 0x6966 la sexta ficha de objetos
+L 0x696A nace_bomba_mia Tipo 8
+C 0x6970 calcula la velocidad para caer donde esta el contrario
+L 0x6976 nace_bala_mia Tipo 9
+L 0x697C nace_giro_mio Tipo 0x0A
+L 0x6982 nace_onda_mia Tipo 0x0B
+L 0x6988 nace_bomba_suya Tipo 0x0C
+C 0x698E la X del jugador
+L 0x6991 apunta_bomba
+C 0x6993 la X
+C 0x6998 lo que falta en X, por cuatro: 64 cuadros de viaje
+C 0x699C la velocidad en X, la fraccion
+C 0x699F la velocidad en X
+L 0x69A3 nace_bala_suya Tipo 0x0D
+L 0x69A9 nace_giro_suyo Tipo 0x0E
+L 0x69AC nace_giro
+C 0x69AF la velocidad en Y, la fraccion
+C 0x69B2 la velocidad en Y
+C 0x69B5 guarda la velocidad: es la del centro
+C 0x69B8 la velocidad del centro
+C 0x69BB la velocidad en X, la fraccion
+C 0x69BE la velocidad en X
+C 0x69C1 la velocidad del centro en X, la fraccion
+C 0x69C4 la velocidad del centro en X
+L 0x69C8 nace_onda_suya Tipo 0x0F
+L 0x69CB nace_onda
+C 0x69CE la velocidad en Y, la fraccion
+C 0x69D1 la velocidad en Y
+C 0x69D4 la velocidad del centro, la fraccion
+C 0x69D7 la velocidad del centro
+L 0x69DB nace_tiro Pone la ficha HL conservando el sitio, el tipo y la fuerza
+C 0x69DB el sonido del disparo
+C 0x69E0 la Y
+C 0x69E3 la X
+C 0x69E6 el tipo; bit 5, ya preparado
+C 0x69E9 los avisos
+C 0x69EC cuanto quita
+C 0x69F6 la fuerza del arma y la del nivel
+C 0x69F9 cuanto quita
+C 0x69FC preparado
+C 0x69FE el tipo; bit 5, ya preparado
+C 0x6A01 la Y
+C 0x6A04 la X
+L 0x6A0E inclina_tiro Con arriba o abajo, el tiro sale en diagonal
+C 0x6A0E la velocidad en X, la fraccion
+C 0x6A11 la velocidad en X
+C 0x6A14 tres cuartos de la velocidad en cada eje
+C 0x6A21 0x10, arriba
+C 0x6A25 0x20, abajo
+L 0x6A2F inclina_tiro_pon
+C 0x6A2F la velocidad en Y, la fraccion
+C 0x6A32 la velocidad en Y
+C 0x6A35 la velocidad en X, la fraccion
+C 0x6A38 la velocidad en X
+L 0x6A3C tiro_a_la_derecha
+C 0x6A3C salen hacia la izquierda: si mira a la derecha, del reves
+C 0x6A3F la velocidad en X, la fraccion
+C 0x6A42 la velocidad en X
+C 0x6A4A la velocidad en X, la fraccion
+C 0x6A4D la velocidad en X
+B 0x6A51 Las bombas que caen del cielo y los premios
+L 0x6A51 bomba Tipo 0x30: no hace danio, lo hacen los pedazos
+L 0x6A5A bomba_estalla
+C 0x6A5A una explosion pequenia
+C 0x6A5E y dos pedazos, uno a cada lado
+L 0x6A65 suelta_pedazo
+C 0x6A6C tipo 0x11
+C 0x6A6E los avisos, del otro
+C 0x6A71 la Y
+C 0x6A74 la X
+C 0x6A77 la Y, del otro
+C 0x6A7A la X, del otro
+L 0x6A7E pedazo Tipo 0x31
+C 0x6A7E avanza
+C 0x6A84 al contrario
+C 0x6A8A o al jugador
+L 0x6A90 cae_otro_poco
+C 0x6A90 la velocidad en Y, la fraccion
+C 0x6A93 la velocidad en Y
+C 0x6A9A la velocidad en Y, la fraccion
+C 0x6A9D la velocidad en Y
+L 0x6AA1 pedazo_da
+C 0x6AA1 el tipo; bit 5, ya preparado, del otro
+C 0x6AA4 los robots de la maquina son de tipo impar: a ellos no les hacen nada
+C 0x6AA6 los avisos, del otro
+C 0x6AAA 12 de vida
+C 0x6AAE que le ha dado, del otro
+C 0x6AB2 el tipo; bit 5, ya preparado
+L 0x6AB7 nace_bomba Tipo 0x10
+C 0x6ABD hacia el jugador...
+C 0x6AC0 ...o hacia el otro, segun la cuenta
+C 0x6AC7 la X del contrario
+L 0x6ACA nace_bomba_pon
+C 0x6ACC sale de X = 0 y tarda 64 cuadros en llegar
+C 0x6ACE la velocidad en X, la fraccion
+C 0x6AD1 la velocidad en X
+L 0x6AD5 nace_pedazo Tipo 0x11
+C 0x6AD5 los avisos
+C 0x6AD8 la Y
+C 0x6ADB la X
+C 0x6AE6 la Y
+C 0x6AE9 la X
+C 0x6AEC cuatro bytes de velocidades para cada uno
+C 0x6B06 el color del segundo plano
+C 0x6B0A el tipo; bit 5, ya preparado
+L 0x6B17 premio Tipo 0x32
+C 0x6B17 parado en el aire
+C 0x6B23 cuando ya baja, se puede coger
+L 0x6B35 premio_vuela
+C 0x6B35 la velocidad en Y, la fraccion
+C 0x6B38 la velocidad en Y
+C 0x6B3F la velocidad en Y, la fraccion
+C 0x6B42 la velocidad en Y
+C 0x6B47 todavia sube
+C 0x6B48 los avisos
+C 0x6B4D arriba del todo se para
+C 0x6B51 la velocidad en X
+C 0x6B55 64 cuadros
+C 0x6B59 los avisos
+L 0x6B5E premio_parado
+C 0x6B6D una cuenta suya
+C 0x6B71 y ahora cae
+C 0x6B75 los avisos
+L 0x6B7A premio_cogido
+C 0x6B7A el tipo; bit 5, ya preparado, del otro
+C 0x6B7D ni el jefe, ni sus focos, ni la bola
+C 0x6B86 los avisos, del otro
+C 0x6B8A 0x32: es un premio
+C 0x6B8E sonido 0x16: elegir o coger un premio
+C 0x6B93 una cuenta suya
+C 0x6B97 la ficha espera 64 cuadros, y mientras tanto no acaba el combate
+L 0x6B9D nace_premio Tipo 0x12
+C 0x6BA3 cada vez mas lejos o mas cerca, al azar
+C 0x6BAF la velocidad en X, la fraccion
+C 0x6BB2 la velocidad en X
+L 0x6BB6 robot_estalla Tipo 0x23: ocho explosiones alrededor
+C 0x6BB6 ya han salido todas
+C 0x6BBC una cuenta suya
+C 0x6BC0 una cada 24 cuadros
+C 0x6BCC a menos de ocho puntos del robot, al azar
+C 0x6BD7 la Y
+C 0x6BDE la Y, del otro
+L 0x6BE1 robot_estalla_x
+C 0x6BEC la X
+C 0x6BF3 la X, del otro
+L 0x6BF6 robot_estalla_pon
+C 0x6BF6 el tipo; bit 5, ya preparado, del otro
+C 0x6BFA el angulo
+C 0x6C00 el angulo
+C 0x6C03 en las dos ultimas ya no se ve el robot
+C 0x6C06 cuales de sus cuatro sprites se ven
+L 0x6C0B robot_estalla_espera
+C 0x6C0B 128 cuadros mas
+C 0x6C0F los avisos
+L 0x6C14 robot_estalla_fin
+C 0x6C14 el angulo
+L 0x6C1B empieza_a_estallar Tipo 3
+C 0x6C1B el alto
+C 0x6C1F el ancho
+C 0x6C23 una cuenta suya
+C 0x6C27 el angulo
+C 0x6C2B los avisos
+C 0x6C2F el tipo; bit 5, ya preparado
+C 0x6C33 no caen mas bombas
+C 0x6C35 0xFF, no caen bombas
+L 0x6C39 explosion Tipo 0x36, la pequenia
+C 0x6C39 ya se ha visto entera
+C 0x6C3F una cuenta suya
+L 0x6C46 explosion_paso
+C 0x6C46 cuadros hasta el dibujo siguiente
+L 0x6C4D explosion_dibujo
+C 0x6C4D cuadros hasta el dibujo siguiente
+C 0x6C51 el dibujo de arriba a la izquierda
+C 0x6C54 cuatro dibujos, dos cuadros cada uno
+C 0x6C58 el dibujo de arriba a la izquierda
+C 0x6C5C los avisos
+C 0x6C60 cuales de sus cuatro sprites se ven
+C 0x6C64 una cuenta suya
+L 0x6C69 nace_explosion Tipo 0x16
+C 0x6C69 cuales de sus cuatro sprites se ven
+C 0x6C6D cuadros hasta el dibujo siguiente
+C 0x6C71 el dibujo de arriba a la izquierda
+C 0x6C75 el color del primer plano
+C 0x6C79 el color del segundo plano
+C 0x6C7D los avisos
+C 0x6C81 el tipo; bit 5, ya preparado
+C 0x6C85 sonido 0x12: explosion pequena
+L 0x6C8A explosion_grande Tipo 0x37
+C 0x6C8A cuadros hasta el dibujo siguiente
+L 0x6C91 explosion_grande_dibujo
+C 0x6C91 cuadros hasta el dibujo siguiente
+C 0x6C95 el dibujo de arriba a la izquierda
+L 0x6CA0 explosion_grande_pon
+C 0x6CA0 el dibujo de arriba a la izquierda
+C 0x6CA3 el de arriba a la derecha
+C 0x6CA6 el de abajo a la izquierda
+C 0x6CA9 el de abajo a la derecha
+C 0x6CAD y va cambiando cuales de sus cuatro sprites se ven
+C 0x6CB1 cuales de sus cuatro sprites se ven
+C 0x6CB4 ha dado la vuelta: se acabo
+L 0x6CBA explosion_grande_fin
+C 0x6CBA una cuenta suya
+C 0x6CBE el tipo; bit 5, ya preparado
+C 0x6CC5 una de cada ocho
+C 0x6CC8 deja un premio
+L 0x6CCD nace_explosion_grande Tipo 0x17
+C 0x6CCD cuales de sus cuatro sprites se ven
+C 0x6CD1 cuadros hasta el dibujo siguiente
+C 0x6CD5 el dibujo de arriba a la izquierda
+C 0x6CD9 el de arriba a la derecha
+C 0x6CDD el de abajo a la izquierda
+C 0x6CE1 el de abajo a la derecha
+C 0x6CE5 el color del primer plano
+C 0x6CE9 el color del segundo plano
+C 0x6CED el tipo; bit 5, ya preparado
+C 0x6CF1 sonido 0x15: explosion grande
+L 0x6CF6 espera_y_borra Tipo 0x3B: un hueco ocupado
+C 0x6CF6 cuales de sus cuatro sprites se ven
+C 0x6CFA una cuenta suya
+L 0x6E41 seno_y_coseno HL y DE, de los dieciseis angulos
+C 0x6E41 el coseno
+C 0x6E51 el seno
+C 0x6E54 el seno
+C 0x6E57 el coseno
+C 0x6E5A el coseno
+L 0x6E9E pon_ficha 32 bytes de HL a la ficha IX
+L 0x6EA7 copia_ficha De la ficha IX a la de HL
+C 0x6EA7 a donde
+C 0x6EA8 desde IX
+C 0x6EAE los 32 bytes
+B 0x6EB1 El gusano, la bola de las torretas y el ultimo jefe
+L 0x6EB1 gusano Tipo 0x39
+C 0x6EB1 cuadros hasta el dibujo siguiente
+C 0x6EB4 mueve las dos mitades por turnos
+C 0x6EB7 cuadros hasta el dibujo siguiente
+C 0x6EBF avanza sin parar hacia la izquierda
+C 0x6EC5 toca al jugador
+C 0x6ECB le da un tiro
+C 0x6ED1 la velocidad en Y, la fraccion
+C 0x6ED4 la velocidad en Y
+C 0x6EDB la velocidad en Y, la fraccion
+C 0x6EDE la velocidad en Y
+L 0x6EE2 gusano_mitad
+C 0x6EE2 cuadros hasta el dibujo siguiente
+C 0x6EE6 el dibujo de arriba a la izquierda
+C 0x6EEB el dibujo de arriba a la izquierda
+L 0x6EEF gusano_otra_mitad
+C 0x6EEF el de arriba a la derecha
+C 0x6EF4 el de arriba a la derecha
+L 0x6EF8 gusano_borde
+C 0x6EF8 que toca: 6, el suelo; 7, un lado; 2 y 3, por donde le han dado
+C 0x6EFF por el lado se marcha, y sale el siguiente de la lista
+L 0x6F02 gusano_bota
+C 0x6F04 la velocidad en Y, la fraccion
+C 0x6F07 la velocidad en Y
+C 0x6F0D cuanto mas deprisa cae, mas salta
+C 0x6F13 la velocidad en Y, la fraccion
+C 0x6F16 la velocidad en Y
+L 0x6F1C gusano_tiro
+C 0x6F1C el tipo; bit 5, ya preparado, del otro
+L 0x6F23 gusano_toca
+C 0x6F23 los avisos, del otro
+C 0x6F27 0x39: empuja y ademas quita 16
+C 0x6F2B cuanto le quita, del otro
+L 0x6F2F gusano_herido
+C 0x6F2F la velocidad en Y, la fraccion
+C 0x6F33 salta
+C 0x6F37 la vida
+C 0x6F3A ocho menos de los 32 que tiene
+C 0x6F3C la vida
+C 0x6F40 la vida
+L 0x6F48 nace_gusano Tipo 0x19
+C 0x6F4E la vida
+C 0x6F52 el combustible
+C 0x6F56 la experiencia
+L 0x6F7B bola Tipo 0x3A
+C 0x6F7B la velocidad del centro en X, la fraccion
+C 0x6F7E la velocidad del centro en X
+C 0x6F81 4.096 cuadros: si no la rompen antes, estalla sola
+C 0x6F82 la velocidad del centro en X, la fraccion
+C 0x6F85 la velocidad del centro en X
+C 0x6F8D los cuatro tiros del contrario
+C 0x6F91 cuando no quedan torretas suelta otras cuatro
+C 0x6F94 los avisos
+C 0x6F98 le han dado
+C 0x6F9E sube y baja
+C 0x6FA5 la velocidad en Y, la fraccion
+C 0x6FA8 la velocidad en Y
+C 0x6FAB la X
+C 0x6FAE entre X = 64
+C 0x6FB2 la velocidad en X
+L 0x6FB7 bola_derecha
+C 0x6FB7 y X = 192
+C 0x6FBA la velocidad en X
+L 0x6FBF bola_torretas
+C 0x6FC1 los cuatro tiros del contrario
+C 0x6FC4 las cuatro fichas de tiros del contrario
+C 0x6FC7 el tercer tiro del contrario
+C 0x6FCA el cuarto tiro del contrario, o su mitad
+L 0x6FCE bola_golpe
+C 0x6FCE los avisos
+C 0x6FD2 que le ha dado
+C 0x6FD5 que le ha dado
+C 0x6FD9 solo valen los cuatro tiros del jugador
+C 0x6FDF la vida
+C 0x6FE2 ocho de los 32 que tiene
+C 0x6FE4 la vida
+C 0x6FE8 la vida
+L 0x6FF0 nace_bola Tipo 0x1A
+C 0x6FF6 la vida
+C 0x6FFA el combustible
+C 0x6FFE la experiencia
+L 0x7023 nace_torreta Tipo 0x1B: se queda en una bala que acelera hacia el jugador
+C 0x7029 sale de la bola
+C 0x702C la Y
+C 0x702F la X del contrario
+C 0x7032 la X
+L 0x7058 jefe Tipo 0x33. Una cuenta de 256 cuadros, hacia atras
+C 0x7058 los dos primeros pasos son fundidos
+C 0x705F los fundidos del jefe
+C 0x7066 la cuenta
+C 0x7069 lo que se pulsa
+C 0x706C 0: se cambia de sitio y abre el ojo
+C 0x7071 96: la cierra
+C 0x707C los avisos
+C 0x7083 de 255 a 192 se le puede dar
+C 0x7086 si no, no ocupa nada
+C 0x708D el alto
+C 0x7093 a los 224, un rayo
+C 0x7098 y cada ocho, una bala
+L 0x709C jefe_aparece
+C 0x709C el fundido: 1 enciende, 0xFF apaga, 0 parado
+C 0x70A1 los fundidos del jefe
+C 0x70A5 los fundidos del jefe
+C 0x70A9 los colores del jefe, del 4 al 15
+L 0x70B2 jefe_aparecido
+C 0x70B2 el fundido: 1 enciende, 0xFF apaga, 0 parado
+C 0x70B7 los fundidos del jefe
+L 0x70BC jefe_golpe
+C 0x70BC los avisos
+C 0x70C0 que le ha dado
+C 0x70C3 que le ha dado
+C 0x70C7 la vida
+C 0x70CA dos de 255, sea lo que sea lo que le de
+C 0x70CC la vida
+C 0x70D0 el final
+C 0x70D4 todas las fichas de detras, a cero
+L 0x70E2 jefe_abre El ojo, en cuatro dibujos
+C 0x70E2 los avisos
+C 0x70E7 el angulo
+L 0x70EE jefe_abre_paso
+C 0x70EE el angulo
+C 0x70F2 una cuenta suya
+C 0x70F5 24 puntos a la izquierda: el dibujo de al lado
+C 0x70FC una cuenta suya
+C 0x7102 la orden del VDP: copia de otra pagina
+L 0x7108 jefe_abierto
+C 0x7108 los avisos
+L 0x710D jefe_empieza_a_abrir
+C 0x710D una cuenta suya
+C 0x7111 el angulo
+C 0x7115 los avisos
+L 0x711C jefe_cierra
+C 0x711C los avisos
+C 0x7121 el angulo
+L 0x7128 jefe_cierra_paso
+C 0x7128 el angulo
+C 0x712C una cuenta suya
+C 0x7136 una cuenta suya
+L 0x7142 jefe_cerrado
+C 0x7142 los avisos
+L 0x7149 jefe_empieza_a_cerrar
+C 0x7149 una cuenta suya
+C 0x714D el angulo
+C 0x7151 los avisos
+L 0x7156 jefe_cambia_de_sitio
+C 0x7159 uno de cuatro
+C 0x715C la velocidad del centro en X
+C 0x7162 ocho colores, del 4 al 11
+C 0x7168 la velocidad del centro en X
+C 0x7174 la Y
+C 0x7177 la X
+L 0x7183 jefe_se_apaga
+L 0x7189 jefe_bala
+C 0x718E tipo 0x18
+L 0x7191 jefe_rayo
+C 0x7196 tipo 0x14
+L 0x7199 nace_jefe Tipo 0x13
+C 0x7199 dos fichas: el jefe
+C 0x719C el tipo del contrario
+C 0x71A4 y sus tres focos
+C 0x71A7 los doce objetos
+C 0x71AF los fundidos del jefe
+C 0x71B3 lo que se pulsa
+C 0x71B7 255 de vida
+C 0x71BB el combustible
+C 0x71BF la experiencia
+L 0x7209 focos Tipo 0x35: los tres de abajo. Siguen la cuenta del jefe
+C 0x7209 la cuenta del jefe
+C 0x720C a los 224 se abren
+C 0x7211 a los 128 se cierran
+L 0x7226 focos_tocan
+C 0x7226 los avisos, del otro
+C 0x722A como si fuera otro robot: empuja y no quita vida
+C 0x722E sonido 0x0E: disparo o golpe
+L 0x7233 focos_abren
+C 0x7233 los avisos
+C 0x7238 el angulo
+L 0x723F focos_abren_paso
+C 0x723F el angulo
+C 0x7243 una cuenta suya
+C 0x7246 16 puntos a la izquierda
+C 0x724D una cuenta suya
+C 0x7253 tres trozos de la pantalla
+L 0x7265 focos_abiertos
+C 0x7265 los avisos
+L 0x726A focos_empiezan_a_abrir
+C 0x726A una cuenta suya
+C 0x726E el angulo
+C 0x7272 los avisos
+L 0x7277 focos_cierran
+C 0x7277 los avisos
+C 0x727C el angulo
+L 0x7283 focos_cierran_paso
+C 0x7283 el angulo
+C 0x7287 una cuenta suya
+C 0x7291 una cuenta suya
+L 0x72A9 focos_cerrados
+C 0x72A9 los avisos
+L 0x72AE focos_empiezan_a_cerrar
+C 0x72AE una cuenta suya
+C 0x72B2 el angulo
+C 0x72B6 los avisos
+L 0x72BB bala_del_jefe Tipo 0x38: cada vez mas deprisa
+C 0x72BB la velocidad en Y, la fraccion
+C 0x72BE la velocidad en Y
+C 0x72C1 la velocidad del centro, la fraccion
+C 0x72C4 la velocidad del centro
+C 0x72C8 la velocidad en Y, la fraccion
+C 0x72CB la velocidad en Y
+L 0x72DB nace_bala_del_jefe Tipo 0x18
+C 0x72E1 de uno de cinco sitios
+C 0x72F9 la Y
+C 0x72FC la X
+L 0x72FF apunta_bala
+C 0x72FF la X del jugador
+C 0x7302 la X
+C 0x7309 hacia el jugador
+C 0x730C mas o menos: una parte al azar
+L 0x7316 apunta_bala_pon
+C 0x7319 la velocidad en X, la fraccion
+C 0x731C la velocidad en X
+C 0x731F el tipo; bit 5, ya preparado
+L 0x734E jefe_cae Tipo 0x21: 128 cuadros y cuatro explosiones
+C 0x734E una cuenta suya
+C 0x7354 una cuenta suya
+C 0x7357 a los 96, la primera
+L 0x7367 jefe_cae_ultima
+C 0x7367 tipo 3: como un robot
+C 0x736B la Y
+C 0x736F la X
+C 0x7373 y tapa el dibujo que hay debajo
+L 0x737C jefe_cae_primera
+C 0x7383 la Y, del otro
+C 0x7387 la X, del otro
+L 0x7394 jefe_cae_segunda
+C 0x739B la Y, del otro
+C 0x739F la X, del otro
+L 0x73AC jefe_cae_tercera
+C 0x73B3 la Y, del otro
+C 0x73B7 la X, del otro
+L 0x73C4 jefe_empieza_a_caer Tipo 1
+C 0x73C4 todo, menos el jugador, a cero
+C 0x73C7 los avisos del contrario
+C 0x73D3 el tipo del contrario
+C 0x73D6 128 cuadros
+C 0x73D8 la cuenta de la caida
+L 0x73DC tapa_o_destapa Una orden del VDP de la tabla HL, con la X de origen en DE
+C 0x73DD la orden del VDP
+C 0x73E1 la Y de origen
+L 0x7456 dibuja_jefe 22 x 5 casillas, en la pagina que no se ve
+C 0x7456 el banco de los dibujos del jefe
+C 0x745B la linea 256
+C 0x745E que casillas son
+L 0x7463 dibuja_jefe_fila
+L 0x7465 dibuja_jefe_casilla
+C 0x7465 guarda la tabla y la cuenta
+C 0x7468 el numero de la casilla
+C 0x746B las suyas empiezan en la 0x486 del banco 4
+C 0x746E 32 bytes por casilla
+C 0x7475 la pone
+C 0x747A la siguiente
+C 0x747B 22 por fila
+C 0x747E a la fila siguiente
+C 0x7484 cinco filas
+B 0x74F5 La clave: ocho letras. Guarda la experiencia y el montaje, y nada mas
+L 0x74F5 ensenia_clave
+C 0x74F5 que mando o que jugador
+C 0x74F9 si esta Dires en la otra ranura, tambien ahi
+L 0x750B escribe_clave
+C 0x750B YOUR PASSWORD
+C 0x7514 las ocho letras de la clave
+L 0x7522 menu_clave PASSWORD
+C 0x7522 que mando o que jugador
+C 0x7526 el jugador 2 no puede leer de la SRAM
+C 0x7527 y el 1, si esta Dires, no tiene que escribir nada
+L 0x752E menu_clave_otra
+C 0x7534 la suma cuadra
+C 0x7537 no cuadra: el pitido de error, y a escribirla otra vez
+L 0x753E prepara_clave
+C 0x7547 las ocho letras de la clave
+C 0x7550 AAAAAAAA de partida
+C 0x7554 la bola, en la A
+C 0x7557 la fila de la bola
+C 0x755B por que letra va
+C 0x755E sonido 0x08: la musica del taller y de la clave
+L 0x7564 clave_escribe
+C 0x7567 el hueco no es nada
+C 0x756B el signo < es una flecha: atras
+C 0x7570 el = , adelante
+C 0x7575 y el ? , terminar
+L 0x757D clave_termina
+C 0x757E por que letra va
+L 0x7582 clave_atras
+C 0x7582 por que letra va
+C 0x7589 por que letra va
+L 0x758F clave_adelante
+C 0x758F por que letra va
+C 0x7598 por que letra va
+L 0x759E clave_letra Pone la letra y pasa a la siguiente
+C 0x759E por que letra va
+C 0x75A3 las ocho letras de la clave
+C 0x75A9 por que letra va
+C 0x75BA por que letra va
+C 0x75BE por que letra va
+C 0x75C1 con la octava se acaba
+L 0x75C9 pide_letra
+L 0x75CC pide_letra_cuadro
+C 0x75CF la fila 7 del teclado
+C 0x75D2 STOP
+L 0x75D6 pide_letra_sale
+L 0x75DC pide_letra_mandos
+C 0x75DC el mando 1
+C 0x75DF el mando 2
+C 0x75E4 los dos mandos valen
+L 0x75F2 pide_letra_boton_b
+L 0x75FA pide_letra_mueve
+C 0x75FC igual que antes: nada nuevo
+C 0x75FF arriba o abajo
+C 0x7604 una de las dos: cambia de fila
+C 0x7607 izquierda o derecha
+C 0x7609 cambia de columna
+L 0x760E pide_letra_pitido
+C 0x7611 sonido 0x16: elegir o coger un premio
+L 0x7619 pide_letra_fila
+C 0x7619 la fila de la bola
+C 0x7622 de la primera fila a la ultima
+L 0x762A pide_letra_abajo
+L 0x7632 pide_letra_fila_pon
+C 0x7632 la fila de la bola
+L 0x7638 pide_letra_columna
+C 0x7638 la columna de la bola
+L 0x7649 pide_letra_derecha
+L 0x7651 pide_letra_columna_pon
+C 0x7651 la columna de la bola
+L 0x7657 letra_elegida
+C 0x7657 sonido 0x16: elegir o coger un premio
+C 0x765C la fila de la bola
+C 0x7663 20 letras por fila, contando los espacios
+C 0x766B se lee del propio texto de la pantalla
+L 0x7671 pantalla_de_clave
+L 0x767E calcula_clave La ficha del robot, revuelta, en ocho letras
+C 0x767E la experiencia del jugador 1
+C 0x7681 que mando o que jugador
+C 0x7687 la experiencia del robot 2
+L 0x768A calcula_clave_copia
+C 0x768A los tres bytes revueltos
+C 0x768D la experiencia
+C 0x768F y el montaje
+L 0x7691 calcula_clave_llave
+C 0x7694 cualquier numero menos el cero
+C 0x7697 la llave de la clave
+C 0x769A la suma de los tres
+C 0x769D la suma de la clave
+C 0x76A0 la llave de la clave
+C 0x76A5 la llave es el principio del azar
+C 0x76AA un sumando del azar, siempre cero
+C 0x76AD los tres bytes revueltos
+L 0x76B2 calcula_clave_revuelve A cada byte le suma un numero al azar
+C 0x76B5 lo suma al byte
+C 0x76B8 los tres
+C 0x76BA y ahora, en letras
+L 0x76BE lee_clave Acarreo si no vale
+C 0x76BE deshace la mezcla
+C 0x76C1 la suma no cuadra
+C 0x76C2 a la ficha del 1
+C 0x76C5 que mando o que jugador
+C 0x76CB la experiencia del robot 2
+L 0x76CE lee_clave_pon
+C 0x76CE los tres bytes revueltos
+L 0x76D6 descifra_clave
+C 0x76D9 la llave de la clave
+C 0x76DE el azar
+C 0x76E3 un sumando del azar, siempre cero
+C 0x76E6 los tres bytes revueltos
+L 0x76EB descifra_byte
+C 0x76EE el mismo numero, restado
+C 0x76F8 la suma de la clave
+C 0x76FB la suma que venia dentro
+L 0x76FF clave_a_letras Cada byte, dos letras: los cinco bits de abajo y los cinco de arriba
+C 0x76FF la llave de la clave
+C 0x7702 las ocho letras de la clave
+L 0x7707 clave_a_letras_byte
+C 0x770A de la A a la Z, y despues del 2 al 7
+L 0x7712 clave_a_letras_alta
+C 0x7713 la primera de las dos
+C 0x7716 los cinco bits de arriba
+C 0x771C dos de ellos van repetidos en las dos letras
+L 0x7724 clave_a_letras_pon
+C 0x7725 la segunda
+C 0x7728 cuatro bytes
+L 0x772B letras_a_clave
+C 0x772B la llave de la clave
+C 0x772E las ocho letras de la clave
+L 0x7733 letras_a_clave_byte
+L 0x773C letras_a_clave_alta
+C 0x773C de letra a numero
+C 0x773F la segunda letra
+C 0x7740 letra o cifra
+L 0x7748 letras_a_clave_junta
+C 0x7749 los de arriba, a su sitio
+C 0x774C y los dos repetidos se juntan
+C 0x7750 cuatro bytes
+L 0x7753 suma_clave
+C 0x7753 la llave de la clave
+C 0x7756 los tres bytes revueltos
+L 0x775C siembra_azar Empieza el azar con el registro R, y saca uno
+C 0x7763 el azar
+L 0x7767 azar A, un numero al azar
+C 0x7769 el azar
+C 0x776E por cinco
+C 0x7774 y un paso mas de la cuenta
+C 0x7777 un sumando del azar, siempre cero
+B 0x77FE Las rutinas del VDP. En 0xE4E8 hay una copia de cada registro
+L 0x77FE apaga_pantalla
+C 0x77FE la copia de los registros del VDP
+L 0x7809 enciende_pantalla
+C 0x7809 la copia de los registros del VDP
+L 0x7814 cierra_interrupcion La del VDP, que es la unica
+C 0x7814 la copia de los registros del VDP
+L 0x781F abre_interrupcion
+C 0x781F la copia de los registros del VDP
+L 0x782A quita_sprites
+C 0x782A la copia de R#7 y R#8
+L 0x7835 vuelve_sprites
+C 0x7835 la copia de R#7 y R#8
+L 0x783D registro_seguro Lo mismo, sin interrupciones por medio
+L 0x7843 registro B al registro C del VDP, y apuntado
+C 0x7845 la copia
+C 0x784F el puerto del VDP, donde diga la BIOS
+C 0x7856 el numero de registro lleva el bit 7
+L 0x785C lee_estado El registro de estado A
+C 0x785C el puerto de los registros
+C 0x7863 R#15 dice cual se lee
+C 0x7869 y vuelve al 0
+L 0x7872 de_la_vram No la llama nadie: lee BC bytes de la VRAM
+C 0x7872 sin interrupciones
+C 0x7875 sin acarreo: para leer
+L 0x787A de_la_vram_byte
+C 0x787A un byte
+C 0x787C uno menos
+L 0x7883 a_la_vram BC bytes de HL a la direccion DE de la VRAM
+C 0x7883 sin interrupciones
+C 0x7887 con acarreo: para escribir
+L 0x788C a_la_vram_byte
+C 0x788C un byte
+C 0x788E uno menos
+L 0x7895 rellena_vram BC veces A desde HL
+C 0x7897 para escribir
+C 0x789C el valor, a B
+L 0x789D rellena_vram_byte
+C 0x789D uno
+C 0x789F y uno menos
+L 0x78A6 pon_direccion_vram HL; con acarreo, para escribir
+C 0x78AE los dos bits de arriba van a R#14
+C 0x78BC el acarreo de la entrada
+C 0x78BD es el bit 6 del segundo byte
+L 0x78C5 prepara_vdp
+C 0x78C6 lee el estado para quitar una interrupcion pendiente
+C 0x78CA nueve registros
+L 0x78CF prepara_vdp_registro
+C 0x78D9 lo que habia puesto la BIOS en R#8
+C 0x78E6 y en R#9: respeta si es de 50 o de 60 cuadros
+C 0x78EB 192 lineas
+L 0x7913 pon_paleta 16 colores del banco 5
+C 0x7915 las paletas estan en el banco 5
+C 0x791A R#16 a cero: desde el primer color
+C 0x7920 el puerto de la paleta
+C 0x7921 32 bytes
+L 0x7928 pon_color El color A, a HL
+C 0x792A R#16, el color
+C 0x7930 el puerto de la paleta
+C 0x7931 rojo y azul
+C 0x7933 verde
+L 0x7938 paso_del_fundido Uno por cuadro
+C 0x7938 nada en marcha
+L 0x7945 fundido_enciende
+C 0x7948 por que paso va el fundido
+C 0x794B de 15 a 0
+C 0x794D por que paso va el fundido
+C 0x7954 el fundido: 1 enciende, 0xFF apaga, 0 parado
+L 0x7958 fundido_apaga
+C 0x795B por que paso va el fundido
+C 0x7960 por que paso va el fundido
+C 0x7967 el fundido: 1 enciende, 0xFF apaga, 0 parado
+L 0x796B colores_restados A cada color le quita lo que falta
+C 0x796B la paleta buena
+C 0x796E la paleta oscurecida
+C 0x7971 de una copia, para no estropear la buena
+C 0x7976 por que paso va el fundido
+C 0x797A dos cuadros por cada paso
+C 0x797C desde que color y cuantos
+L 0x798D colores_restados_uno
+C 0x798E la mitad alta
+C 0x7993 nunca por debajo de cero
+L 0x7994 colores_restados_baja
+C 0x7994 a la mitad de arriba
+C 0x7999 ahora la mitad de abajo
+L 0x79A0 colores_restados_junta
+C 0x79A0 los dos juntos: rojo y azul
+C 0x79A1 al VDP
+C 0x79A4 el verde
+L 0x79A9 colores_restados_verde
+C 0x79AC el color siguiente
+L 0x79AF enciende_colores Los 16
+L 0x79B2 enciende_algunos B colores desde el C, de la paleta HL
+C 0x79B3 el banco de las paletas y las letras
+C 0x79B8 la paleta buena
+C 0x79C0 empiezan en negro
+L 0x79C6 enciende_algunos_negro
+C 0x79CE 1, encender, desde el paso 15
+C 0x79D1 el fundido: 1 enciende, 0xFF apaga, 0 parado
+C 0x79D5 desde que color y cuantos
+L 0x79D9 apaga_colores
+L 0x79DC apaga_algunos
+C 0x79DF el fundido: 1 enciende, 0xFF apaga, 0 parado
+C 0x79E2 desde que color y cuantos
+L 0x79E7 pinta_pantalla Una pantalla entera del banco 1
+L 0x79EC pinta_filas C filas de 32 casillas, de DE a la VRAM HL
+L 0x79EE pinta_fila_casilla
+C 0x79EE guarda por donde va
+C 0x79F0 una casilla
+C 0x79F5 dos bytes por casilla
+C 0x79FA siete lineas: a la fila siguiente
+L 0x7A03 pinta_casilla La palabra (DE): casilla, banco y espejos
+C 0x7A03 el banco del sonido y las pantallas
+C 0x7A0F el bit 8 de la casilla
+C 0x7A13 por 32
+C 0x7A1A tres bits para el banco
+C 0x7A1E los dibujos empiezan en el banco 2
+C 0x7A24 los otros dos bits: en que sentido se pinta
+L 0x7A36 casilla_normal 8 x 8 puntos de cuatro bits
+L 0x7A38 casilla_normal_linea
+C 0x7A47 128 bytes: una linea mas abajo
+C 0x7A4E y al acabar, en la casilla de la derecha
+L 0x7A53 casilla_espejo Cambia la izquierda por la derecha
+C 0x7A54 desde el ultimo byte
+L 0x7A5F casilla_espejo_linea
+L 0x7A66 casilla_espejo_byte
+C 0x7A66 dos puntos
+C 0x7A67 los dos puntos del byte, cambiados
+C 0x7A6D hacia atras
+C 0x7A70 una linea mas arriba
+L 0x7A7C casilla_boca_abajo
+L 0x7A82 casilla_boca_abajo_linea
+C 0x7A82 cuantas lineas faltan
+C 0x7A84 para escribir ahi
+C 0x7A88 cuatro bytes: ocho puntos
+C 0x7A91 una linea mas arriba
+C 0x7A96 las ocho
+C 0x7A98 y se queda en la casilla de la derecha
+L 0x7A9D casilla_girada Media vuelta
+L 0x7AA5 casilla_girada_linea
+L 0x7AAC casilla_girada_byte
+C 0x7AAC dos puntos
+C 0x7AB3 hacia atras
+C 0x7AB6 una linea mas abajo
+L 0x7AC2 prepara_letras Las 64 letras, ya pintadas, en la VRAM que no se ve
+C 0x7AC2 la linea 0x130
+L 0x7AC9 prepara_letras_fila
+L 0x7ACB prepara_letras_una
+C 0x7ACD de color 6
+C 0x7ACF la pinta con unos y ceros del color
+C 0x7AD5 32 por fila
+L 0x7ADF escribe_textos_de_color Fila, columna, color y letras hasta 0xFF
+C 0x7AE0 se acabo
+C 0x7AE4 la fila y la columna
+C 0x7AE8 el color
+C 0x7AEB a direccion de la VRAM
+L 0x7AEE escribe_textos_letra
+C 0x7AEE la letra
+C 0x7AF2 otro texto
+C 0x7AF6 la pinta
+L 0x7AFD escribe_letra_grande La letra A, de color C
+L 0x7B03 dibuja_letra De un bit a cuatro bits por punto
+C 0x7B04 el banco de las paletas y las letras
+C 0x7B13 las letras de 8x8, banco 5
+C 0x7B17 una letra ya pintada
+L 0x7B1C dibuja_letra_fila
+L 0x7B21 dibuja_letra_par
+L 0x7B27 dibuja_letra_segundo
+C 0x7B27 a la mitad alta
+C 0x7B2B el punto siguiente
+L 0x7B30 dibuja_letra_pon
+C 0x7B30 dos puntos en un byte
+C 0x7B34 la fila siguiente
+C 0x7B39 una letra ya pintada
+L 0x7B3E escribe_estrecho B letras de 4 puntos de ancho
+L 0x7B41 escribe_estrecho_letra
+C 0x7B41 una letra
+C 0x7B45 cuatro puntos de ancho
+C 0x7B4A la siguiente
+L 0x7B4F letra_estrecha
+L 0x7B54 letra_estrecha_linea
+C 0x7B54 cuenta las lineas
+C 0x7B5A dos bytes: cuatro puntos
+C 0x7B5F una linea mas abajo
+L 0x7B6B dibuja_estrecha
+C 0x7B6C el banco de las paletas y las letras
+C 0x7B7A cuatro bytes por letra: dos filas en cada byte
+C 0x7B7E una letra estrecha ya pintada
+L 0x7B83 dibuja_estrecha_fila
+L 0x7B88 dibuja_estrecha_par
+L 0x7B8E dibuja_estrecha_segundo
+C 0x7B8E a la mitad alta
+C 0x7B92 el punto siguiente
+L 0x7B97 dibuja_estrecha_pon
+C 0x7B97 dos puntos en un byte
+C 0x7B9B la fila siguiente
+C 0x7BA0 una letra estrecha ya pintada
+L 0x7BA5 direccion_de_letra Columna H, fila L, a direccion de la VRAM
+C 0x7BA6 cambia fila por columna
+C 0x7BA9 cuatro bytes por columna
+C 0x7BAE y ocho lineas por fila
+L 0x7BB1 direccion_estrecha Lo mismo, con columnas de 4 puntos
+C 0x7BB5 ocho lineas por fila
+C 0x7BB7 dos bytes por columna
+L 0x7BBE pinta_barra B puntos de color C y, hasta E, del color del fondo
+C 0x7BC7 la X de destino
+C 0x7BCB la Y de destino
+C 0x7BD2 el ancho
+C 0x7BD5 siete lineas de alto
+C 0x7BD8 el alto
+C 0x7BDE el color
+C 0x7BE1 que orden es
+C 0x7BE4 la orden HMMV: rellenar
+C 0x7BEB la X de destino
+C 0x7BEE el ancho
+C 0x7BF3 la X de destino
+C 0x7BFF el ancho
+C 0x7C02 lo que falta de la barra
+C 0x7C05 el color
+L 0x7C0B escribe_textos Fila, columna y letras hasta 0xFF; las copia ya pintadas
+C 0x7C0C se acabo
+C 0x7C10 fila y columna
+C 0x7C15 donde empieza
+L 0x7C18 escribe_textos_siguiente
+C 0x7C18 la letra
+C 0x7C1C otro texto
+C 0x7C1F la copia
+L 0x7C25 escribe_seguidas B letras de DE
+L 0x7C2A escribe_seguidas_una
+C 0x7C2C la letra
+C 0x7C2D la copia
+C 0x7C33 hasta B
+L 0x7C36 pon_sitio_de_letra
+C 0x7C3D la X de destino
+C 0x7C41 la Y de destino
+L 0x7C45 escribe_letra Copia una letra de la VRAM que no se ve
+C 0x7C4D la orden del VDP
+C 0x7C5B la Y de origen
+C 0x7C61 el ancho
+C 0x7C69 el VDP la copia mientras sigue el programa
+C 0x7C6C la X de destino
+C 0x7C71 la X de destino
+L 0x7C7C borra_vram
+L 0x7C91 orden_de_tabla
+C 0x7C91 la orden del VDP
+L 0x7C99 manda_orden Espera a que el VDP acabe la de antes
+L 0x7C9F espera_al_vdp
+L 0x7CA5 espera_al_vdp_mira
+C 0x7CA5 el registro de estado 2
+C 0x7CAF y vuelve a dejar elegido el 0
+C 0x7CB7 el bit 0: trabajando
+L 0x7CBC escribe_orden
+C 0x7CC2 desde R#32
+C 0x7CC6 a R#17: los siguientes van seguidos
+C 0x7CCC la orden del VDP
+C 0x7CCF quince registros
+B 0x7CD5 Lo que pasa en cada cuadro
+L 0x7CD5 cada_cuadro El gancho H.KEYI: 60 o 50 veces por segundo
+C 0x7CDA leer el estado quita el aviso de interrupcion
+C 0x7CDC lo que mira espera_cuadro
+C 0x7CE0 cambia en cada interrupcion
+C 0x7CE6 los sprites se esconden mientras se cambian
+C 0x7CE9 donde va cada uno
+C 0x7CEC y de que color
+C 0x7CF2 los mandos
+C 0x7CF5 el fundido
+C 0x7CF8 guarda el banco que hubiera
+C 0x7CFC el del sonido
+C 0x7D01 la musica
+C 0x7D0B todo lo que habia guardado la BIOS al entrar
+C 0x7D1A vuelve directamente al programa: el `pop af` del gancho ya quito la direccion de la BIOS
+L 0x7D1B calla_todo
+C 0x7D1B que banco hay en 0x8000
+C 0x7D1F el banco del sonido y las pantallas
+L 0x7D2C calla_musica
+C 0x7D2C que banco hay en 0x8000
+C 0x7D30 el banco del sonido y las pantallas
+C 0x7D3D si no es cero, no se toca nada
+L 0x7D41 toca El sonido A
+C 0x7D42 nadie la pone nunca a otra cosa que cero
+C 0x7D47 que banco hay en 0x8000
+C 0x7D4B el banco del sonido y las pantallas
+C 0x7D51 en el banco 1
+L 0x7D59 pausa_musica
+C 0x7D59 que banco hay en 0x8000
+C 0x7D5D el banco del sonido y las pantallas
+L 0x7D6A sigue_musica
+C 0x7D6A que banco hay en 0x8000
+C 0x7D6E el banco del sonido y las pantallas
+L 0x7D7B espera_cuadro
+C 0x7D7B cambia en cada interrupcion
+L 0x7D7F espera_cuadro_mira
+C 0x7D83 hasta que la interrupcion la cambie
+L 0x7D86 pon_bola La bola amarilla de los menus
+L 0x7D92 pon_flecha La flecha del taller
+L 0x7D9E pon_un_sprite Uno solo, en la fila L y la columna H
+C 0x7DA3 la lista de sprites
+C 0x7DA9 su dibujo
+C 0x7DAC sus colores
+C 0x7DB0 cuantos grupos de sprites
+L 0x7DB6 sube_cursor
+C 0x7DB6 el banco de los sprites
+C 0x7DC4 no la lee nadie
+L 0x7DCA vuelca_sprites Los sitios y los dibujos
+C 0x7DD1 cuantos grupos de sprites
+C 0x7DD4 cuatro bytes por sprite, y dos sprites en cada grupo
+C 0x7DD8 la lista de sprites
+L 0x7DDC vuelca_un_grupo
+C 0x7DDC la Y
+C 0x7DE2 el dibujo
+C 0x7DE4 los dos en el mismo sitio, con dibujos distintos: asi salen tres colores
+C 0x7DEA el segundo dibujo
+C 0x7DEE se salta los colores
+L 0x7DF3 vuelca_sprites_fin
+C 0x7DF3 216: no hay mas
+L 0x7DF8 vuelca_colores Dieciseis veces el mismo color por sprite
+C 0x7DF8 la tabla de colores
+C 0x7DFF cuantos grupos de sprites
+C 0x7E02 no hay ninguno
+C 0x7E04 la lista de sprites
+L 0x7E0C vuelca_un_color
+C 0x7E0C a los colores de este grupo
+C 0x7E0E una linea del sprite
+C 0x7E10 otra
+C 0x7E2C esta avanza HL
+C 0x7E2E el color del segundo
+C 0x7E2F las suyas, igual
+C 0x7E4F el grupo siguiente
+L 0x7E53 reparte_sprites De las fichas a la lista
+C 0x7E53 el tipo del robot del jugador
+C 0x7E57 la lista de sprites
+C 0x7E5E 24 fichas y 16 grupos como mucho
+C 0x7E61 cambia en cada interrupcion
+C 0x7E64 un cuadro de principio a fin y el siguiente del reves: asi parpadean en vez de faltar siempre los mismos
+C 0x7E68 la ultima ficha
+L 0x7E6F reparte_ficha
+C 0x7E70 solo los tipos ya preparados
+C 0x7E76 la Y
+C 0x7E79 la X
+C 0x7E7D por debajo del suelo
+C 0x7E81 y por encima del todo, si
+L 0x7E85 reparte_mira
+C 0x7E85 un bit por cada uno de sus cuatro sprites
+L 0x7E9B reparte_siguiente
+C 0x7EA0 cuantos se han usado
+C 0x7EA3 cuantos grupos de sprites
+L 0x7EA7 sprite_1 Arriba a la izquierda
+C 0x7EA9 el dibujo de arriba a la izquierda
+L 0x7EB2 sprite_2 Arriba a la derecha
+C 0x7EB6 el de arriba a la derecha
+L 0x7EBF sprite_3 Abajo a la izquierda
+C 0x7EC3 el de abajo a la izquierda
+L 0x7ECC sprite_4 Abajo a la derecha
+C 0x7ED0 el de abajo a la derecha
+L 0x7ED6 sprite_a_la_lista
+C 0x7ED7 la Y
+C 0x7EDA la X
+C 0x7EDD el primer dibujo
+C 0x7EE0 el segundo
+C 0x7EE3 el color del primer plano
+C 0x7EE6 el color del segundo plano
+C 0x7EE9 el color del primero
+C 0x7EEC el segundo lleva el bit de juntar colores
+C 0x7EEE el del segundo
+C 0x7EF9 lleno: no cabe ninguno mas
+C 0x7EFC cuantos grupos de sprites
+L 0x7F01 quita_todos
+C 0x7F07 216 en todas las Y
+C 0x7F0F cambia en cada interrupcion
+C 0x7F12 cuantos grupos de sprites
+L 0x7F16 pon_banco El banco A en 0x8000-0xBFFF
+C 0x7F16 apuntado, para que la interrupcion lo devuelva
+C 0x7F19 el mapper ASCII de 16 KB
+L 0x7F1D lee_mandos
+L 0x7F27 lee_mando_1 Y el teclado
+C 0x7F2C los mandos del cuadro de antes
+C 0x7F2F lo de ahora abajo, lo de antes arriba
+C 0x7F30 el mando 1
+L 0x7F37 lee_mando_2
+C 0x7F3C el mando 2, antes
+C 0x7F40 el mando 2
+L 0x7F44 lee_mando B, 0 o 1: que puerto
+C 0x7F4A el puerto A de entrada y el B de salida
+C 0x7F5A el bit 6 del registro 15 elige el mando
+C 0x7F65 lo que pulsa
+C 0x7F6A del reves: un 1 es pulsado
+L 0x7F6C suma_teclado Cursores, espacio y RETURN, como si fueran el mando 1
+C 0x7F6C la fila 8
+L 0x7F80 suma_espacio
+L 0x7F86 suma_return
+C 0x7F86 el mando 1
+C 0x7F8B la fila 7
+C 0x7F94 RETURN hace de boton B
+L 0x7F96 suma_teclado_pon
+C 0x7F96 el mando 1
+L 0x7F9A lee_fila_7 STOP
+C 0x7FA0 la fila 7, antes
+C 0x7FA4 la fila 7 del teclado
+L 0x7FA8 pon_cursores La bola y la marca de la letra que toca
+L 0x7FB5 pon_bola_en_letras
+C 0x7FB5 la fila de la bola
+C 0x7FBC la lista de sprites
+C 0x7FC2 su dibujo
+C 0x7FC8 sus colores
+L 0x7FCC pon_marca_de_letra
+C 0x7FCC por que letra va
+C 0x7FD7 el segundo de la lista
+C 0x7FDD su dibujo
+C 0x7FE3 sus colores
+C 0x7FE6 cuantos grupos de sprites
+L 0x7FF0 textos_y_puntos

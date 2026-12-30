@@ -1,0 +1,3 @@
+# Notas del banco 3: solo datos. Lo monta work/junta.py
+D 0x8000 0xC000 casillas_1 512 casillas de 8x8 a cuatro bits: los fondos 2, 3 y 4
+F 0x8000 32

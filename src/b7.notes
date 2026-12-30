@@ -1,0 +1,54 @@
+# Notas del banco 7: solo datos. Lo monta work/junta.py
+D 0x8000 0x8400 cuerpo_0 Con cada una de las cuatro armas, dos dibujos de 32x16 en dos planos
+F 0x8000 16
+D 0x8400 0x8800 cuerpo_1 Con cada una de las cuatro armas, dos dibujos de 32x16 en dos planos
+F 0x8400 16
+D 0x8800 0x8C00 cuerpo_2 Con cada una de las cuatro armas, dos dibujos de 32x16 en dos planos
+F 0x8800 16
+D 0x8C00 0x9000 cuerpo_3 Con cada una de las cuatro armas, dos dibujos de 32x16 en dos planos
+F 0x8C00 16
+D 0x9000 0x9180 piernas_0 Tres dibujos de 32x16 en dos planos
+F 0x9000 16
+D 0x9180 0x9300 piernas_1 Tres dibujos de 32x16 en dos planos
+F 0x9180 16
+D 0x9300 0x9480 piernas_2 Tres dibujos de 32x16 en dos planos
+F 0x9300 16
+D 0x9480 0x9600 piernas_3 Tres dibujos de 32x16 en dos planos
+F 0x9480 16
+D 0x9600 0x9800 andando El robot en el mapa: cuatro direcciones, dos pasos, dos planos
+F 0x9600 16
+D 0x9800 0x9900 tiros Una bola de luz de cuatro tamanios
+F 0x9800 16
+D 0x9900 0x9940 tiro_sin_usar Una quinta, mas pequenia, que no se sube nunca a la VRAM
+F 0x9900 16
+D 0x9940 0x99C0 ladrillo Dos mitades de 16x16
+F 0x9940 16
+D 0x99C0 0x9AC0 dibujos_sin_usar Cuatro dibujos que no se suben nunca a la VRAM
+F 0x99C0 16
+D 0x9AC0 0x9B40 rayo_cargando Dos dibujos
+F 0x9AC0 16
+D 0x9B40 0x9B80 hueco_del_rayo Ceros
+D 0x9B80 0x9C00 rayo_dibujos La cabeza y la cola
+F 0x9B80 16
+D 0x9C00 0x9D00 explosiones Cuatro dibujos
+F 0x9C00 16
+D 0x9D00 0x9D80 arania_sin_usar Una arania y un hilo que no se suben nunca a la VRAM
+F 0x9D00 16
+D 0x9D80 0x9DC0 bomba_dibujo La que cae del cielo
+F 0x9D80 16
+D 0x9DC0 0x9E00 bola_dibujo La bola de las torretas
+F 0x9DC0 16
+D 0x9E00 0x9F00 gusano_dibujos Cabeza y cola, dos pasos
+F 0x9E00 16
+D 0x9F00 0x9F40 no_se_que_es Se sube con los del gusano
+F 0x9F00 16
+D 0x9F40 0x9F80 bala_dibujo La de las torretas y la del jefe
+F 0x9F40 16
+D 0x9F80 0x9FC0 premio_dibujo El premio
+F 0x9F80 16
+D 0x9FC0 0xA000 hueco Ceros
+D 0xA000 0xA040 bola_de_los_menus Dos planos
+F 0xA000 16
+D 0xA040 0xA080 flecha_del_taller Dos planos
+F 0xA040 16
+D 0xA080 0xC000 relleno A 0xFF

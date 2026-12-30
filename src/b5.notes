@@ -1,0 +1,37 @@
+# Notas del banco 5: solo datos. Lo monta work/junta.py
+D 0x8000 0x8040 casillas_del_taller_2 Las dos ultimas
+F 0x8000 32
+D 0x8040 0xA040 casillas_del_titulo El robot y las letras
+F 0x8040 32
+D 0xA040 0xAD60 casillas_de_la_franja GIRLY BLOCK, la que se ve en los combates
+F 0xA040 32
+D 0xAD60 0xBA00 relleno A 0xFF
+D 0xBA00 0xBA20 paleta_titulo_o_error La primera pantalla si la ROM no esta bien, y la red: 16 colores
+F 0xBA00 16
+D 0xBA20 0xBA40 paleta_titulo El titulo: 16 colores
+F 0xBA20 16
+D 0xBA40 0xBA60 paleta_menu El menu y los finales: 16 colores
+F 0xBA40 16
+D 0xBA60 0xBA80 paleta_taller_1 El taller del jugador 1: 16 colores
+F 0xBA60 16
+D 0xBA80 0xBAA0 paleta_taller_2 El taller del jugador 2: 16 colores
+F 0xBA80 16
+D 0xBAA0 0xBAC0 paleta_calle El mapa: 16 colores
+F 0xBAA0 16
+D 0xBAC0 0xBAE0 paleta_presentacion La primera pantalla y las claves: 16 colores
+F 0xBAC0 16
+D 0xBAE0 0xBC70 paletas_de_los_combates 25 juegos de ocho colores, uno por combate
+F 0xBAE0 16
+D 0xBC70 0xBC80 paleta_del_jefe Los ocho de arriba, para el fondo del ultimo combate; al aparecer, los doce del jefe
+F 0xBC70 16
+D 0xBC80 0xBC90 paleta_del_jefe_2 Los ocho siguientes
+F 0xBC80 16
+D 0xBC90 0xBCA0 paleta_de_los_robots Los ocho primeros de cualquier combate
+F 0xBC90 16
+D 0xBCA0 0xBCC8 colores_de_los_contrarios Diez parejas de colores
+F 0xBCA0 4
+D 0xBCC8 0xBD00 relleno_2 A 0xFF
+D 0xBD00 0xBF00 letras 64 letras de 8x8, un bit por punto
+F 0xBD00 8
+D 0xBF00 0xC000 letras_estrechas 64 letras de 4x8, dos filas en cada byte
+F 0xBF00 4

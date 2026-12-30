@@ -1,0 +1,496 @@
+# Notas del banco 1. L nombre, C comentario, B cabecera, D datos, F anchura. Lo monta work/junta.py
+D 0x8127 0x8161 ordenes_de_la_partitura 29 rutinas, de la orden 0x80 a la 0x9C
+F 0x8127 w1
+D 0x851A 0x851D abre_ruido Con que se deja abierto el ruido de cada canal
+F 0x851A 3
+D 0x851D 0x8520 cierra_ruido Y con que se cierra
+F 0x851D 3
+D 0x85B5 0x86A5 periodos 120 semitonos
+F 0x85B5 w12
+D 0x86AF 0x86CE duraciones 31 duraciones, de la 0xE1 a la 0xFF
+F 0x86AF 16
+D 0x86CE 0x86D4 vibratos_donde Tres direcciones; el vibrato 0 es ninguno
+F 0x86CE w1
+D 0x86D4 0x870C vibratos Pasos con signo; 0x80 a 0x82 son ordenes
+F 0x86D4 16
+D 0x870C 0x8724 envolventes_donde Doce curvas; la 0 es ninguna
+F 0x870C w1
+D 0x8724 0x8849 envolventes Volumenes de 15 a 0, y ordenes
+F 0x8724 16
+D 0x8849 0x8859 sonido_de_la_pausa Su cabecera
+F 0x8849 16
+D 0x8859 0x8897 sonidos_donde 31 direcciones
+F 0x8859 w1
+D 0x8897 0x8898 sonido_00 0 voces: detras viene programa
+F 0x8897 1
+D 0x88BA 0x8BBC sonido_02 La música del final. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8BBC 0x8CF5 sonido_08 La música del taller y de la clave. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8CF5 0x8D03 sonido_0A Moverse por un menú. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8D03 0x8D1B sonido_0B Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8D1B 0x8D34 sonido_0C Error. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8D34 0x8D4F sonido_0D El rayo. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8D4F 0x8D66 sonido_0E Disparo o golpe. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8D66 0x8D96 sonido_0F Nivel nuevo. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8D96 0x8DA8 sonido_10 Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8DA8 0x8DC4 sonido_11 Salto. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8DC4 0x8DDA sonido_12 Explosión pequeña. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8DDA 0x8DF4 sonido_13 Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8DF4 0x8E0E sonido_14 Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8E0E 0x8E3B sonido_15 Explosión grande. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8E3B 0x8E50 sonido_16 Elegir o coger un premio. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8E50 0x8E65 sonido_17 Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8E65 0x8E83 sonido_18 Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8E83 0x8E9D sonido_19 Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8E9D 0x8ED6 sonido_1A La primera pantalla. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8ED6 0x8F0B sonido_1B Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8F0B 0x8F28 sonido_1C Un efecto que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8F28 0x8FBD sonido_04 La música de la derrota. Voces, cabecera de diez bytes para cada una y partituras
+D 0x8FBD 0x90B3 sonido_03 La música del mapa. Voces, cabecera de diez bytes para cada una y partituras
+D 0x90B3 0x91EB sonido_05 Una música que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x91EB 0x9252 sonido_09 Otra música que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x9252 0x92D8 sonido_07 La música del menú. Voces, cabecera de diez bytes para cada una y partituras
+D 0x92D8 0x93DF sonido_06 La música de los combates. Voces, cabecera de diez bytes para cada una y partituras
+D 0x93DF 0x953D sonido_01 La música del título. Voces, cabecera de diez bytes para cada una y partituras
+D 0x953D 0x977A sonido_1D La música del último combate. Voces, cabecera de diez bytes para cada una y partituras
+D 0x977A 0x98BB sonido_1E Otra música más que nadie pide. Voces, cabecera de diez bytes para cada una y partituras
+D 0x98BB 0x9B00 relleno A 0xFF
+D 0x9B00 0x9F00 fondo_0 La calle de la escalera de incendios: 16 filas de 32 casillas
+F 0x9B00 w8
+D 0x9F00 0xA300 fondo_1 Las tuberias: 16 filas de 32 casillas
+F 0x9F00 w8
+D 0xA300 0xA700 fondo_2 El bosque rojo: 16 filas de 32 casillas
+F 0xA300 w8
+D 0xA700 0xAB00 fondo_3 La cueva: 16 filas de 32 casillas
+F 0xA700 w8
+D 0xAB00 0xAF00 fondo_4 La fachada antigua: 16 filas de 32 casillas
+F 0xAB00 w8
+D 0xAF00 0xB300 fondo_del_jefe 16 filas de 32 casillas
+F 0xAF00 w8
+D 0xB300 0xB900 pantalla_del_taller 24 filas de 32 casillas
+F 0xB300 w8
+D 0xB900 0xBF00 pantalla_del_titulo 24 filas de 32 casillas; las diez primeras son las letras
+F 0xB900 w8
+D 0xBF00 0xC000 franja_de_arriba GIRLY BLOCK, cuatro filas
+F 0xBF00 w8
+B 0x8000 El motor de sonido. Solo toca el PSG. Los nombres salen de leer este listado; 1.562 bytes, en trozos de 12 o mas, son los mismos que en Golvellius, de Compile
+L 0x8000 sonido_cuadro Una vez por cuadro, desde la interrupcion
+C 0x8000 avisos: 0 empieza la pausa, 1 en pausa, 2 solo la sexta voz
+C 0x8003 el bit 0: hay que empezar la pausa
+C 0x8009 el bit 2: solo suena la voz de la pausa
+C 0x800B se lo apunta, que HL hace falta
+C 0x800E un sonido de una voz que se queda callada
+C 0x8015 ya esta puesta en la sexta voz
+L 0x8017 sonido_cuadro_2
+C 0x8019 la pausa ya ha terminado
+C 0x801B la sexta voz
+C 0x801F ...cuando esa voz se acaba
+L 0x8023 sonido_cuadro_3
+C 0x8023 el bit 1: en pausa
+L 0x8026 sonido_cuadro_4
+C 0x8026 el PSG, en blanco
+C 0x8029 la sexta voz
+C 0x802F avisos: 0 empieza la pausa, 1 en pausa, 2 solo la sexta voz
+C 0x8032 en pausa solo se atiende esa
+C 0x8036 las cinco de siempre
+C 0x8038 la primera voz
+L 0x803C voz
+C 0x803C que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+C 0x803F D y E de los registros de reserva llevan los avisos de la voz
+C 0x8040 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+C 0x8044 no suena nada en ella
+C 0x804C el tempo fino: suma una fraccion
+C 0x804F la fraccion del tempo
+C 0x8052 y mientras se pase, no descuenta
+L 0x8057 voz_tiempo
+C 0x8057 cuadros que faltan
+C 0x805C el tempo
+C 0x805F cuadros hasta el tiempo siguiente
+C 0x8062 un tiempo mas de la nota
+C 0x8065 tiempos que lleva la nota
+C 0x8068 tiempos de la nota
+C 0x806B la nota se ha acabado: lee mas
+L 0x806E voz_suena
+C 0x806E el volumen
+C 0x8075 se desliza de una nota a otra
+C 0x8078 el vibrato
+C 0x807F el ruido
+C 0x8086 baja o sube sola
+C 0x8089 y a los registros
+L 0x808C voz_volumen
+C 0x808F no esta bajando
+C 0x8092 lo deprisa que cambia el volumen
+C 0x8095 una fraccion por cuadro
+C 0x8098 la cuenta de ese cambio
+C 0x809D el volumen
+C 0x80A0 ha llegado a su tope
+L 0x80AB voz_volumen_paso
+C 0x80AD el volumen
+C 0x80B0 baja uno
+C 0x80B5 o sube uno
+L 0x80B7 voz_volumen_paso_2
+C 0x80B7 el volumen
+L 0x80BA voz_siguiente
+C 0x80BA avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+C 0x80BD 38 bytes por voz
+C 0x80C6 de 0xEC03 a 0xEC0D, los once registros
+L 0x80CA voz_al_psg
+L 0x80D6 tono_resbala Le suma o le resta una parte de si mismo
+C 0x80D6 cuanto resbala
+C 0x80D9 el periodo, byte bajo
+C 0x80DC el periodo, byte alto
+L 0x80E1 tono_resbala_parte
+C 0x80E1 entre dos, tantas veces
+C 0x80EF mas grave
+C 0x80F1 de 4.096 no pasa
+L 0x80F8 tono_resbala_sube
+L 0x80FD tono_resbala_calla
+L 0x8100 tono_resbala_pon
+C 0x8100 el periodo, byte bajo
+C 0x8103 el periodo, byte alto
+L 0x8107 lee_partitura
+C 0x8107 por donde iba
+C 0x810A la partitura, byte alto
+L 0x810E lee_otro
+C 0x8110 menos de 0x80 es una nota
+C 0x8115 de 0xB0 en adelante, la misma nota con otra duracion
+C 0x811B a donde vuelven las ordenes
+C 0x811F 29 ordenes
+C 0x8125 su primer dato
+L 0x8161 o_salta Orden 0x80: sigue en otra direccion
+L 0x8166 o_nada Orden 0x8C
+L 0x8168 o_repite Orden 0x81: salta mientras quede cuenta
+C 0x816C una vuelta menos
+L 0x8172 o_acaba_y_avisa Orden 0x86
+C 0x8172 de que sonido es
+C 0x8175 que sonido ha terminado
+L 0x8178 o_acaba Orden 0x82
+C 0x8178 la voz queda libre
+L 0x817C o_sale Orden 0x85
+L 0x8181 o_vibrato Orden 0x83
+C 0x8181 el vibrato
+L 0x8185 o_envolvente Orden 0x88
+C 0x8185 la envolvente
+L 0x8189 o_desliza Orden 0x84
+C 0x818C cuanto se desliza
+C 0x818F avisa de que hay que deslizar
+C 0x8193 todavia no hay nota de donde venir
+C 0x8195 el periodo, byte alto
+C 0x8198 el periodo, byte bajo
+L 0x819C o_desliza_no
+C 0x819C que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+L 0x81A1 o_transporta Orden 0x89: sube todas las notas
+C 0x81A2 cero, como estaban escritas
+C 0x81A5 el transporte
+L 0x81A8 o_transporta_pon
+C 0x81A8 el transporte
+L 0x81AC o_escribe Orden 0x8D: un valor en un campo de la voz
+L 0x81B3 campo HL, el campo A de esta voz
+C 0x81B4 de 0 a 37
+C 0x81B9 la direccion del campo
+L 0x81BB o_ruido_paso Orden 0x8E
+C 0x81BB cuanto cambia el ruido
+L 0x81C2 o_ruido Orden 0x8F
+C 0x81C5 el ruido
+L 0x81CA o_ruido_pon
+C 0x81CA el ruido
+L 0x81CE o_que_suena Orden 0x90: tono, ruido y como
+C 0x81CE que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+L 0x81D2 o_volumen_mas Orden 0x8A
+C 0x81D2 el volumen
+C 0x81D9 un numero negativo lo baja
+C 0x81DC de cero no pasa
+L 0x81DF o_volumen_sube
+C 0x81E4 ni de 15
+L 0x81E6 o_volumen Orden 0x87
+C 0x81E6 el volumen
+L 0x81EA o_avisa Orden 0x91
+C 0x81EA que sonidos han terminado
+L 0x81F0 o_transporta_tabla Orden 0x92: segun la vuelta que sea
+C 0x81F4 la cuenta de vueltas
+C 0x81FC el transporte
+C 0x81FF el transporte
+L 0x8203 o_baja_volumen Orden 0x93: a donde y como de deprisa
+C 0x8203 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x8210 o_baja_volumen_pon
+C 0x8212 hasta que volumen
+C 0x8217 lo deprisa que cambia el volumen
+C 0x821A la cuenta de ese cambio
+C 0x821E a partir de ahora, en cada cuadro
+L 0x8225 o_baja_volumen_no
+C 0x8225 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x8229 o_resbala Orden 0x94
+C 0x8229 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x8234 o_resbala_pon
+C 0x823A cuanto resbala
+L 0x823F o_resbala_no
+L 0x8241 o_resbala_apunta
+C 0x8241 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x8245 o_si_baja Orden 0x95: salta si el volumen aun no ha llegado
+C 0x8245 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x824E o_tempo Orden 0x96
+C 0x824E avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+C 0x8254 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+C 0x8258 lo que se suma en cada cuadro
+C 0x825B la fraccion del tempo
+L 0x8260 o_tambores Orden 0x97: la lista de los ruidos
+C 0x8260 la lista de tambores, byte bajo
+C 0x8266 la lista de tambores, byte alto
+C 0x826A cero, ninguna
+C 0x826C avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x8271 o_tambores_no
+C 0x8271 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x8276 o_ligada Ordenes 0x98 y 0x99: enlaza las notas
+C 0x8276 que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+C 0x827B que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+L 0x8280 o_copia_ruido Ordenes 0x9A a 0x9C: la segunda voz, como la primera
+C 0x8280 los avisos de la voz 1
+C 0x8286 los avisos de la voz 2
+C 0x828C los avisos de la voz 2
+C 0x828F el tope de la voz 1
+C 0x8292 el tope de la voz 2
+C 0x8295 la bajada de la voz 1
+C 0x8298 la bajada de la voz 2
+C 0x829B la cuenta de la bajada de la voz 1
+C 0x829E la cuenta de la bajada de la voz 2
+L 0x82A3 nota_misma
+C 0x82A3 la nota
+C 0x82A6 y sigue como con cualquier otra
+L 0x82A8 nota
+C 0x82A8 la nota
+L 0x82AC nota_empieza
+C 0x82AC B y C, el periodo
+C 0x82AF un silencio
+C 0x82B1 hay que llegar deslizando
+C 0x82B7 el periodo, byte alto
+C 0x82BA el tono de antes
+C 0x82C0 si no habia nota antes, empieza en la suya
+L 0x82C6 nota_desliza
+C 0x82C6 a donde va
+C 0x82C9 el periodo al que va, byte bajo
+C 0x82CC el periodo, byte alto
+C 0x82CF el periodo, byte bajo
+L 0x82D4 nota_directa
+C 0x82D4 el periodo, byte alto
+C 0x82D7 el periodo, byte bajo
+L 0x82DA nota_dura
+C 0x82DD de 0xE0 en adelante es la duracion
+C 0x82E0 si no, la de la nota de antes
+L 0x82E6 nota_dura_nueva
+C 0x82EA 0xE0: el siguiente byte es la duracion
+L 0x82EF nota_dura_tabla
+C 0x82F0 31 duraciones, de 0xE1 a 0xFF
+L 0x82F8 nota_dura_pon
+L 0x82F9 nota_guarda
+C 0x82F9 tiempos de la nota
+C 0x82FC la duracion de antes
+C 0x82FF por donde seguir
+C 0x8302 la partitura, byte bajo
+C 0x8305 y el tempo, desde el principio
+C 0x8308 cuadros hasta el tiempo siguiente
+C 0x830C tiempos que lleva la nota
+C 0x830F el vibrato, desde el principio
+C 0x8312 ligada: no vuelve a atacar
+C 0x8318 el volumen que sale
+L 0x831E nota_ataca
+C 0x831E por donde va la envolvente
+L 0x8321 nota_tambor
+C 0x8321 no lleva lista de ruidos
+C 0x8327 la lista de tambores, byte alto
+C 0x832A la lista de tambores, byte bajo
+L 0x832D nota_tambor_lee
+C 0x832F 0, detras viene otra direccion
+L 0x8338 nota_tambor_pon
+C 0x8339 la lista de tambores, byte alto
+C 0x833C la lista de tambores, byte bajo
+C 0x833F el ruido
+C 0x8345 los dos bits de arriba dicen si suena tono, ruido o los dos
+C 0x8348 que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+C 0x834E solo cambia esos dos bits
+L 0x8351 nota_avisos
+C 0x8352 deja los avisos en los registros de reserva
+C 0x8355 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x835A periodo De la nota A, en BC; Z si es un silencio
+C 0x8360 que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+C 0x8365 solo ruido
+C 0x836A con el transporte
+C 0x8370 dos bytes por semitono
+L 0x8378 periodo_de_ruido
+C 0x8378 el transporte
+C 0x837C el ruido
+L 0x8380 envolvente El volumen que toca
+C 0x8380 la envolvente
+C 0x8384 sin envolvente
+C 0x8387 doce curvas
+C 0x838D la direccion de la curva
+C 0x8391 por donde va la envolvente
+C 0x8394 el paso que toca
+C 0x8397 para el cuadro siguiente
+C 0x8398 por donde va la envolvente
+C 0x839B el volumen
+C 0x839E la curva va de 0 a 15 y resta
+L 0x83A3 envolvente_pon
+C 0x83A3 el volumen que sale
+L 0x83A7 envolvente_fija
+C 0x83A7 el volumen
+L 0x83AC lee_curva Un paso de una curva; por encima de 0x7F son ordenes
+C 0x83AC el paso
+C 0x83AF desde el principio de la curva
+C 0x83B1 un valor normal
+C 0x83B4 0x80: se queda en el ultimo
+C 0x83B9 por eso se resta uno: el que llama lo suma
+L 0x83BD curva_atras
+C 0x83BD 0x81: vuelve atras tantos pasos
+C 0x83C2 el byte de detras dice cuantos
+C 0x83C9 y lo lee ahi
+L 0x83CC curva_principio
+C 0x83CC 0x82: desde el principio
+L 0x83D3 vibrato
+C 0x83D3 el vibrato
+C 0x83D7 cual
+C 0x83DA ninguno
+C 0x83E5 por donde va el vibrato
+C 0x83E8 el paso que toca
+C 0x83EC por donde va el vibrato
+C 0x83F1 el bit 7: del reves
+C 0x83F4 cambia el signo
+L 0x83F6 vibrato_signo
+L 0x83FE vibrato_suma
+C 0x83FE el periodo, byte bajo
+C 0x8401 el periodo, byte alto
+C 0x8406 no suena
+C 0x8408 se resta: menos periodo es mas agudo
+C 0x840A el bit 6: no cambia de octava
+L 0x841A vibrato_arriba
+L 0x841D vibrato_pon
+C 0x841D el periodo, byte bajo
+C 0x8420 el periodo, byte alto
+L 0x8424 desliza
+C 0x8424 el periodo al que va, byte alto
+C 0x8427 el periodo al que va, byte bajo
+C 0x842A el periodo, byte alto
+C 0x842D el periodo, byte bajo
+C 0x8433 guarda el tono de ahora
+C 0x8437 ya ha llegado
+C 0x8438 cuanto se desliza
+C 0x843B una parte del tono, o un numero fijo
+L 0x844A desliza_arriba
+L 0x844F desliza_arriba_mira
+C 0x8451 se ha pasado
+C 0x8456 todavia no
+L 0x8458 desliza_llega
+C 0x8458 el periodo, byte alto
+C 0x845B el periodo, byte bajo
+L 0x845F desliza_abajo_mira
+C 0x8461 se ha pasado
+L 0x8466 desliza_pon
+C 0x8466 el periodo, byte alto
+C 0x8469 el periodo, byte bajo
+L 0x846D desliza_parte
+L 0x8472 desliza_parte_entre
+C 0x8472 entre dos
+C 0x8476 tantas veces
+C 0x847B hacia arriba o hacia abajo
+L 0x8480 desliza_parte_resta
+L 0x8484 ruido_cambia
+C 0x8484 cuanto cambia el ruido
+C 0x8489 el bit 7: el ruido sigue al tono
+C 0x848D el ruido
+C 0x8490 el ruido
+L 0x8494 ruido_del_tono
+C 0x8494 el periodo, byte bajo
+C 0x849B el ruido
+L 0x849F psg_en_blanco
+C 0x849F todo cerrado menos los tres tonos
+C 0x84A1 el registro 7, que se oye
+C 0x84A5 y los tres volumenes a cero
+C 0x84A8 el volumen del canal B
+C 0x84AB el volumen del canal C
+L 0x84AF voz_a_los_registros
+C 0x84AF que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+C 0x84B2 el bit 5: esta voz se queda sola
+C 0x84BA ni tono ni ruido
+C 0x84BB el periodo, byte bajo
+C 0x84BE el periodo, byte alto
+C 0x84C9 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+L 0x84CF voz_callada
+C 0x84CF el volumen que sale
+L 0x84D2 voz_con_tono
+L 0x84D9 voz_canal
+C 0x84D9 en que canal del PSG
+C 0x84E3 cierra su ruido
+C 0x84E7 el registro 7, que se oye
+C 0x84EA el ruido de este canal, cerrado
+C 0x84EB el registro 7, que se oye
+L 0x84F1 voz_con_ruido
+C 0x84F1 el ruido
+C 0x84F4 el registro 6, el ruido
+C 0x84F7 y lo abre
+C 0x84FB el registro 7, que se oye
+C 0x84FE el ruido de este canal, abierto
+C 0x84FF el registro 7, que se oye
+L 0x8502 voz_volumen_al_registro
+C 0x8502 que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+C 0x8506 muda
+C 0x8508 el volumen del canal A
+C 0x850B donde va su volumen
+C 0x850C el volumen que sale
+C 0x8512 los registros del PSG
+C 0x8515 el tono de su canal
+C 0x8517 los doce bits
+L 0x8519 voz_nada
+L 0x8520 sonido_apaga Calla y quita la pausa
+C 0x8521 avisos: 0 empieza la pausa, 1 en pausa, 2 solo la sexta voz
+L 0x8524 sonido_calla
+C 0x8526 la primera voz
+C 0x852D las seis voces
+L 0x8530 sonido_calla_voz
+C 0x8530 que da: bit 0 tono, 1 ruido, 2 desliza, 3 muda, 4 ligada, 5 sola, 6 preferente
+C 0x8539 el registro 7 del PSG
+C 0x853B todo cerrado, y los puertos como los quiere el mando
+L 0x8540 sonido_toca A, el sonido
+C 0x8540 no estropea ningun registro
+C 0x8545 que la interrupcion no lo pille a medias
+C 0x8546 lo prepara
+L 0x8550 sonido_pide
+C 0x8555 31 sonidos
+C 0x855C HL, su cabecera
+L 0x855D sonido_cabecera
+C 0x855D cuantas voces
+C 0x8562 0 voces: lo que sigue es programa
+L 0x8563 sonido_voces
+L 0x8564 sonido_una_voz
+C 0x8564 en que voz
+C 0x8567 por 38
+C 0x8572 la primera voz
+C 0x8575 la ficha de esa voz
+C 0x857B que suena; 0, callarla
+C 0x8580 lo que hay tiene preferencia
+C 0x8583 de que sonido es
+C 0x8587 nueve bytes de la cabecera
+C 0x858D de que sonido es
+C 0x8591 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+C 0x8594 tiempos que lleva la nota
+C 0x8597 cuanto cambia el ruido
+C 0x859A el ruido
+C 0x859E para que lea en el cuadro siguiente
+C 0x85A1 tiempos de la nota
+L 0x85A6 sonido_calla_una
+L 0x85A8 sonido_otra_voz
+C 0x85A8 la siguiente de la cabecera
+L 0x85AB palabra_de_tabla HL = la palabra A de la tabla BC
+C 0x85AB dos bytes por palabra
+C 0x85B0 el byte bajo
+C 0x85B2 el alto
+L 0x86A5 sonido_pausa
+L 0x86A7 sonido_pausa_pon
+C 0x86A7 avisos: 0 empieza la pausa, 1 en pausa, 2 solo la sexta voz
+L 0x86AB sonido_sigue
+L 0x8898 sonido_baja El sonido 0 es esta rutina: baja el volumen poco a poco. Nadie lo pide
+C 0x8898 la primera voz
+C 0x889F las cinco voces
+L 0x88A1 sonido_baja_voz
+C 0x88A1 los avisos de bajar
+C 0x88A5 avisos: 0 tempo fino, 1 ya ha bajado, 3 tambores, 4 baja, 5 cambia el volumen, 6 y 7 resbala
+C 0x88A9 hasta volumen 4
+C 0x88AD un paso cada ocho cuadros
+C 0x88B1 la cuenta de ese cambio
